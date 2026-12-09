@@ -8648,6 +8648,8 @@
         jdd2027Text: "Participation prévue à la Journée des Doctorants 2027. Le format de la communication reste à préciser.",
         experimentariumSchools: "Experimentarium : ateliers dans deux lycées",
         experimentariumSchoolsText: "Animation prévue d'un atelier de vulgarisation scientifique dans deux lycées, auprès de groupes d'élèves.",
+        oneClassResearcher: "Une classe, un chercheur",
+        oneClassResearcherText: "Rencontre prévue avec une classe de collège pour présenter mon activité de recherche et échanger avec les élèves.",
         youngResearchersForum2027: "Forum des jeunes chercheurs 2027",
         youngResearchersForum2027Text: "Présentation d'un poster prévue dans le cadre du Forum des jeunes chercheurs 2027.",
         nuitChercheurs: "Nuit des Chercheurs 2026",
@@ -8848,6 +8850,8 @@
         jdd2027Text: "Planned participation in Doctoral Students' Day 2027. The presentation format has yet to be confirmed.",
         experimentariumSchools: "Experimentarium: workshops at two high schools",
         experimentariumSchoolsText: "Planned science outreach workshop activities with groups of students at two high schools.",
+        oneClassResearcher: "One class, one researcher",
+        oneClassResearcherText: "Planned visit to a middle school class to present my research activities and discuss them with students.",
         youngResearchersForum2027: "Young Researchers Forum 2027",
         youngResearchersForum2027Text: "Planned poster presentation at the Young Researchers Forum 2027.",
         nuitChercheurs: "Researchers' Night 2026",
@@ -10121,13 +10125,13 @@ const TEACHING = [
         ? [
           { value: "0", label: "Articles et prépublications" },
           { value: "2", label: "Communications scientifiques (1 à venir)" },
-          { value: "2", label: "Vulgarisation scientifique (1 à venir)" },
+          { value: "3", label: "Vulgarisation scientifique (2 à venir)" },
           { value: "1", label: "Poster (à venir)" }
         ]
         : [
           { value: "0", label: "Articles and preprints" },
           { value: "2", label: "Scientific communications (1 planned)" },
-          { value: "2", label: "Science outreach (1 planned)" },
+          { value: "3", label: "Science outreach (2 planned)" },
           { value: "1", label: "Poster (planned)" }
         ];
 
@@ -10430,6 +10434,14 @@ const TEACHING = [
                       </div>
                       <strong>${escapeHtml(data.experimentariumSchools)}</strong>
                       <p>${escapeHtml(data.experimentariumSchoolsText)}</p>
+                    </li>
+                    <li class="filter-item publication-planned" data-category="vulgarisation-scientifique" data-status="planned">
+                      <div class="publication-meta">
+                        <span class="publication-type">${escapeHtml(data.outreachTitle)}</span>
+                        <span class="publication-status">${escapeHtml(data.plannedEventLabel)}</span>
+                      </div>
+                      <strong>${escapeHtml(data.oneClassResearcher)}</strong>
+                      <p>${escapeHtml(data.oneClassResearcherText)}</p>
                     </li>
                   </ul>
                 </div>
