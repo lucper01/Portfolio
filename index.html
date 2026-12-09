@@ -8340,6 +8340,34 @@
       }
     }
 
+  
+    /* Événements futurs : indication explicite et cohérente avec les autres cartes. */
+    .publications-communications-section .publication-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .publications-communications-section .publication-meta .publication-type {
+      margin-bottom: 0;
+    }
+    .publications-communications-section .publication-status {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(31, 111, 80, 0.22);
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: rgba(31, 111, 80, 0.06);
+      color: var(--green-dark);
+      font-size: 0.74rem;
+      font-weight: 850;
+    }
+    body.dark-mode .publications-communications-section .publication-status {
+      border-color: rgba(220, 238, 227, 0.28);
+      background: rgba(220, 238, 227, 0.08);
+      color: #dceee3;
+    }
   </style>
 </head>
 
@@ -8615,6 +8643,13 @@
         posterPending: "Les posters seront ajoutés ici après présentation ou diffusion.",
         jdd: "Journée des Doctorants 2026",
         jddText: "Présentation des travaux de thèse et obtention du prix de l'originalité pour une approche scientifique audacieuse et créative qui a surpris et inspiré le jury.",
+        plannedEventLabel: "À venir",
+        jdd2027: "Journée des Doctorants 2027",
+        jdd2027Text: "Participation prévue à la Journée des Doctorants 2027. Le format de la communication reste à préciser.",
+        experimentariumSchools: "Experimentarium : ateliers dans deux lycées",
+        experimentariumSchoolsText: "Animation prévue d'un atelier de vulgarisation scientifique dans deux lycées, auprès de groupes d'élèves.",
+        youngResearchersForum2027: "Forum des jeunes chercheurs 2027",
+        youngResearchersForum2027Text: "Présentation d'un poster prévue dans le cadre du Forum des jeunes chercheurs 2027.",
         nuitChercheurs: "Nuit des Chercheurs 2026",
         nuitChercheursText: "Présentation de l'effet émotionnel des odeurs et de sa mesure par des indicateurs physiologiques.",
         contact: "Contact",
@@ -8808,6 +8843,13 @@
         posterPending: "Posters will be added here after presentation or dissemination.",
         jdd: "Doctoral Students' Day 2026",
         jddText: "Presentation of thesis work and recipient of the Originality Award for a bold and creative scientific approach that surprised and inspired the jury.",
+        plannedEventLabel: "Planned",
+        jdd2027: "Doctoral Students' Day 2027",
+        jdd2027Text: "Planned participation in Doctoral Students' Day 2027. The presentation format has yet to be confirmed.",
+        experimentariumSchools: "Experimentarium: workshops at two high schools",
+        experimentariumSchoolsText: "Planned science outreach workshop activities with groups of students at two high schools.",
+        youngResearchersForum2027: "Young Researchers Forum 2027",
+        youngResearchersForum2027Text: "Planned poster presentation at the Young Researchers Forum 2027.",
         nuitChercheurs: "Researchers' Night 2026",
         nuitChercheursText: "Presentation of the emotional effect of odors and how it can be measured through physiological indicators.",
         contact: "Contact",
@@ -10061,15 +10103,15 @@ const TEACHING = [
       const items = currentLanguage === "fr"
         ? [
           { value: "0", label: "Articles et prépublications" },
-          { value: "1", label: "Communications scientifiques" },
-          { value: "1", label: "Vulgarisation scientifique" },
-          { value: "0", label: "Posters" }
+          { value: "2", label: "Communications scientifiques (1 à venir)" },
+          { value: "2", label: "Vulgarisation scientifique (1 à venir)" },
+          { value: "1", label: "Poster (à venir)" }
         ]
         : [
           { value: "0", label: "Articles and preprints" },
-          { value: "1", label: "Scientific communications" },
-          { value: "1", label: "Science outreach" },
-          { value: "0", label: "Posters" }
+          { value: "2", label: "Scientific communications (1 planned)" },
+          { value: "2", label: "Science outreach (1 planned)" },
+          { value: "1", label: "Poster (planned)" }
         ];
 
       return `
@@ -10345,6 +10387,14 @@ const TEACHING = [
                       <strong>${escapeHtml(data.jdd)}</strong>
                       <p>${escapeHtml(data.jddText)}</p>
                     </li>
+                    <li class="filter-item publication-planned" data-category="communication-scientifique" data-status="planned">
+                      <div class="publication-meta">
+                        <span class="publication-type">${currentLanguage === "fr" ? "Communication scientifique" : "Scientific communication"}</span>
+                        <span class="publication-status">${escapeHtml(data.plannedEventLabel)}</span>
+                      </div>
+                      <strong>${escapeHtml(data.jdd2027)}</strong>
+                      <p>${escapeHtml(data.jdd2027Text)}</p>
+                    </li>
                   </ul>
                 </div>
 
@@ -10356,16 +10406,27 @@ const TEACHING = [
                       <strong>${escapeHtml(data.nuitChercheurs)}</strong>
                       <p>${escapeHtml(data.nuitChercheursText)}</p>
                     </li>
+                    <li class="filter-item publication-planned" data-category="vulgarisation-scientifique" data-status="planned">
+                      <div class="publication-meta">
+                        <span class="publication-type">${escapeHtml(data.outreachTitle)}</span>
+                        <span class="publication-status">${escapeHtml(data.plannedEventLabel)}</span>
+                      </div>
+                      <strong>${escapeHtml(data.experimentariumSchools)}</strong>
+                      <p>${escapeHtml(data.experimentariumSchoolsText)}</p>
+                    </li>
                   </ul>
                 </div>
 
                 <div class="publication-subsection" data-output-group="poster">
                   <h3>${escapeHtml(data.posters)}</h3>
                   <ul class="publication-list">
-                    <li class="filter-item placeholder-item" data-category="poster" data-countable="false">
-                      <span class="publication-type">Poster</span>
-                      <strong>${escapeHtml(data.pending)}</strong>
-                      <p>${escapeHtml(data.posterPending)}</p>
+                    <li class="filter-item publication-planned" data-category="poster" data-status="planned">
+                      <div class="publication-meta">
+                        <span class="publication-type">Poster</span>
+                        <span class="publication-status">${escapeHtml(data.plannedEventLabel)}</span>
+                      </div>
+                      <strong>${escapeHtml(data.youngResearchersForum2027)}</strong>
+                      <p>${escapeHtml(data.youngResearchersForum2027Text)}</p>
                     </li>
                   </ul>
                 </div>
