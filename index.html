@@ -8368,6 +8368,53 @@
       background: rgba(220, 238, 227, 0.08);
       color: #dceee3;
     }
+    /* Publications et communications : volets identiques aux enseignements. */
+    .publications-communications-section .publication-toggle-summary {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .publication-toggle-summary .teaching-year-main strong {
+      font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .publication-toggle-summary .teaching-year-toggle {
+      grid-column: auto;
+      justify-self: end;
+    }
+
+    .publication-toggle-summary:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -4px;
+    }
+
+    .publication-toggle-content {
+      padding: 12px 16px 16px;
+    }
+
+    .publication-toggle-content .publication-list {
+      margin: 0;
+    }
+
+    @media (max-width: 560px) {
+      .publications-communications-section .publication-toggle-summary {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        padding: 14px;
+      }
+
+      .publication-toggle-summary .teaching-year-toggle {
+        grid-column: 1;
+        justify-self: start;
+      }
+
+      .publication-toggle-content {
+        padding: 8px 12px 12px;
+      }
+    }
   </style>
 </head>
 
@@ -10417,27 +10464,43 @@ const TEACHING = [
                   </div>
                 </div>
 
-                <div class="publication-subsection">
-                  <h3>${escapeHtml(data.articles)}</h3>
-                  <ul class="publication-list">
+                <details class="publication-subsection publication-toggle-block teaching-year-block">
+                  <summary class="teaching-year-summary publication-toggle-summary">
+                    <span class="teaching-year-main"><strong>${escapeHtml(data.articles)}</strong></span>
+                    <span class="teaching-year-toggle">
+                      <span class="closed-label">${escapeHtml(data.teachingExpandLabel)}</span>
+                      <span class="open-label">${escapeHtml(data.teachingCollapseLabel)}</span>
+                    </span>
+                  </summary>
+                  <div class="teaching-year-content publication-toggle-content">
+                    <ul class="publication-list">
                     <li class="filter-item placeholder-item" data-category="article" data-countable="false">
                       <span class="publication-type">Article</span>
                       <strong>${escapeHtml(data.pending)}</strong>
                       <p>${escapeHtml(data.articlesPending)}</p>
                     </li>
-                  </ul>
-                </div>
+                    </ul>
+                  </div>
+                </details>
 
-                <div class="publication-subsection">
-                  <h3>${escapeHtml(data.preprints)}</h3>
-                  <ul class="publication-list">
+                <details class="publication-subsection publication-toggle-block teaching-year-block">
+                  <summary class="teaching-year-summary publication-toggle-summary">
+                    <span class="teaching-year-main"><strong>${escapeHtml(data.preprints)}</strong></span>
+                    <span class="teaching-year-toggle">
+                      <span class="closed-label">${escapeHtml(data.teachingExpandLabel)}</span>
+                      <span class="open-label">${escapeHtml(data.teachingCollapseLabel)}</span>
+                    </span>
+                  </summary>
+                  <div class="teaching-year-content publication-toggle-content">
+                    <ul class="publication-list">
                     <li class="filter-item placeholder-item" data-category="preprint" data-countable="false">
                       <span class="publication-type">${currentLanguage === "fr" ? "Prépublication" : "Preprint"}</span>
                       <strong>${escapeHtml(data.pending)}</strong>
                       <p>${escapeHtml(data.preprintsPending)}</p>
                     </li>
-                  </ul>
-                </div>
+                    </ul>
+                  </div>
+                </details>
               </div>
 
               <div class="combined-subsection combined-communications-subsection">
@@ -10449,9 +10512,16 @@ const TEACHING = [
                   </div>
                 </div>
 
-                <div class="publication-subsection" data-output-group="scientific">
-                  <h3>${escapeHtml(data.scientificCommunicationsTitle)}</h3>
-                  <ul class="publication-list">
+                <details class="publication-subsection publication-toggle-block teaching-year-block" data-output-group="scientific">
+                  <summary class="teaching-year-summary publication-toggle-summary">
+                    <span class="teaching-year-main"><strong>${escapeHtml(data.scientificCommunicationsTitle)}</strong></span>
+                    <span class="teaching-year-toggle">
+                      <span class="closed-label">${escapeHtml(data.teachingExpandLabel)}</span>
+                      <span class="open-label">${escapeHtml(data.teachingCollapseLabel)}</span>
+                    </span>
+                  </summary>
+                  <div class="teaching-year-content publication-toggle-content">
+                    <ul class="publication-list">
                     <li class="filter-item" data-category="communication-scientifique">
                       <span class="publication-type">${currentLanguage === "fr" ? "Communication scientifique" : "Scientific communication"}</span>
                       <strong>${escapeHtml(data.jdd)}</strong>
@@ -10465,12 +10535,20 @@ const TEACHING = [
                       <strong>${escapeHtml(data.jdd2027)}</strong>
                       <p>${escapeHtml(data.jdd2027Text)}</p>
                     </li>
-                  </ul>
-                </div>
+                    </ul>
+                  </div>
+                </details>
 
-                <div class="publication-subsection" data-output-group="outreach">
-                  <h3>${escapeHtml(data.outreachTitle)}</h3>
-                  <ul class="publication-list">
+                <details class="publication-subsection publication-toggle-block teaching-year-block" data-output-group="outreach">
+                  <summary class="teaching-year-summary publication-toggle-summary">
+                    <span class="teaching-year-main"><strong>${escapeHtml(data.outreachTitle)}</strong></span>
+                    <span class="teaching-year-toggle">
+                      <span class="closed-label">${escapeHtml(data.teachingExpandLabel)}</span>
+                      <span class="open-label">${escapeHtml(data.teachingCollapseLabel)}</span>
+                    </span>
+                  </summary>
+                  <div class="teaching-year-content publication-toggle-content">
+                    <ul class="publication-list">
                     <li class="filter-item" data-category="vulgarisation-scientifique">
                       <span class="publication-type">${escapeHtml(data.outreachTitle)}</span>
                       <strong>${escapeHtml(data.nuitChercheurs)}</strong>
@@ -10492,12 +10570,20 @@ const TEACHING = [
                       <strong>${escapeHtml(data.oneClassResearcher)}</strong>
                       <p>${escapeHtml(data.oneClassResearcherText)}</p>
                     </li>
-                  </ul>
-                </div>
+                    </ul>
+                  </div>
+                </details>
 
-                <div class="publication-subsection" data-output-group="poster">
-                  <h3>${escapeHtml(data.posters)}</h3>
-                  <ul class="publication-list">
+                <details class="publication-subsection publication-toggle-block teaching-year-block" data-output-group="poster">
+                  <summary class="teaching-year-summary publication-toggle-summary">
+                    <span class="teaching-year-main"><strong>${escapeHtml(data.posters)}</strong></span>
+                    <span class="teaching-year-toggle">
+                      <span class="closed-label">${escapeHtml(data.teachingExpandLabel)}</span>
+                      <span class="open-label">${escapeHtml(data.teachingCollapseLabel)}</span>
+                    </span>
+                  </summary>
+                  <div class="teaching-year-content publication-toggle-content">
+                    <ul class="publication-list">
                     <li class="filter-item publication-planned" data-category="poster" data-status="planned">
                       <div class="publication-meta">
                         <span class="publication-type">Poster</span>
@@ -10506,8 +10592,9 @@ const TEACHING = [
                       <strong>${escapeHtml(data.youngResearchersForum2027)}</strong>
                       <p>${escapeHtml(data.youngResearchersForum2027Text)}</p>
                     </li>
-                  </ul>
-                </div>
+                    </ul>
+                  </div>
+                </details>
               </div>
             </div>
           </section>
