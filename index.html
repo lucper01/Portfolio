@@ -8327,6 +8327,19 @@
       display: none !important;
     }
 
+  
+    /* Quatre indicateurs distincts, sans modifier la DA existante. */
+    @media (min-width: 1181px) {
+      .publications-communications-section .scientific-outputs-overview.compact-output-overview {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+    }
+    @media (min-width: 761px) and (max-width: 1180px) {
+      .publications-communications-section .scientific-outputs-overview.compact-output-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+
   </style>
 </head>
 
@@ -8584,8 +8597,10 @@
         teachingNotValuedLabel: "Non comptabilisé dans les heures valorisées",
         publications: "Publications et Communications",
         publicationsBlockTitle: "Publications",
-        publicationsCommunicationsIntro: "Cette section distingue les productions écrites, comme les articles et prépublications, des communications scientifiques, comme les présentations orales et les posters.",
-        communicationsBlockTitle: "Communications",
+        publicationsCommunicationsIntro: "Cette section présente les publications, les communications scientifiques, les actions de vulgarisation et les posters.",
+        communicationsBlockTitle: "Communications et vulgarisation",
+        scientificCommunicationsTitle: "Communications scientifiques",
+        outreachTitle: "Vulgarisation scientifique",
         scientificOutputsLabel: "Productions renseignées",
         outputTypesLabel: "Types de contenus",
         outputStatusLabel: "État de la section",
@@ -8775,8 +8790,10 @@
         teachingPendingText: "Teaching activities, sessions, or pedagogical materials will be added here once formalized.",
         publications: "Publications and Communications",
         publicationsBlockTitle: "Publications",
-        publicationsCommunicationsIntro: "This section distinguishes written outputs, such as articles and preprints, from scientific communications, such as oral presentations and posters.",
-        communicationsBlockTitle: "Communications",
+        publicationsCommunicationsIntro: "This section presents publications, scientific communications, public engagement activities, and posters.",
+        communicationsBlockTitle: "Communications and public engagement",
+        scientificCommunicationsTitle: "Scientific communications",
+        outreachTitle: "Science outreach",
         scientificOutputsLabel: "Listed outputs",
         outputTypesLabel: "Content types",
         outputStatusLabel: "Section status",
@@ -10044,12 +10061,14 @@ const TEACHING = [
       const items = currentLanguage === "fr"
         ? [
           { value: "0", label: "Articles et prépublications" },
-          { value: "2", label: "Communications" },
+          { value: "1", label: "Communications scientifiques" },
+          { value: "1", label: "Vulgarisation scientifique" },
           { value: "0", label: "Posters" }
         ]
         : [
           { value: "0", label: "Articles and preprints" },
-          { value: "2", label: "Communications" },
+          { value: "1", label: "Scientific communications" },
+          { value: "1", label: "Science outreach" },
           { value: "0", label: "Posters" }
         ];
 
@@ -10314,27 +10333,33 @@ const TEACHING = [
                   <span>Com.</span>
                   <div>
                     <h3>${escapeHtml(data.communicationsBlockTitle)}</h3>
-                    <p>${currentLanguage === "fr" ? "Communications orales et posters présentés dans des journées scientifiques, colloques ou événements doctoraux." : "Oral communications and posters presented during scientific days, conferences, or doctoral events."}</p>
+                    <p>${currentLanguage === "fr" ? "Présentations destinées à la communauté scientifique, actions de vulgarisation et posters." : "Presentations for the scientific community, public engagement activities, and posters."}</p>
                   </div>
                 </div>
 
-                <div class="publication-subsection">
-                  <h3>${escapeHtml(data.communicationsBlockTitle)}</h3>
+                <div class="publication-subsection" data-output-group="scientific">
+                  <h3>${escapeHtml(data.scientificCommunicationsTitle)}</h3>
                   <ul class="publication-list">
-                    <li class="filter-item" data-category="communication">
-                      <span class="publication-type">Communication</span>
+                    <li class="filter-item" data-category="communication-scientifique">
+                      <span class="publication-type">${currentLanguage === "fr" ? "Communication scientifique" : "Scientific communication"}</span>
                       <strong>${escapeHtml(data.jdd)}</strong>
                       <p>${escapeHtml(data.jddText)}</p>
                     </li>
-                    <li class="filter-item" data-category="communication">
-                      <span class="publication-type">Communication</span>
+                  </ul>
+                </div>
+
+                <div class="publication-subsection" data-output-group="outreach">
+                  <h3>${escapeHtml(data.outreachTitle)}</h3>
+                  <ul class="publication-list">
+                    <li class="filter-item" data-category="vulgarisation-scientifique">
+                      <span class="publication-type">${escapeHtml(data.outreachTitle)}</span>
                       <strong>${escapeHtml(data.nuitChercheurs)}</strong>
                       <p>${escapeHtml(data.nuitChercheursText)}</p>
                     </li>
                   </ul>
                 </div>
 
-                <div class="publication-subsection">
+                <div class="publication-subsection" data-output-group="poster">
                   <h3>${escapeHtml(data.posters)}</h3>
                   <ul class="publication-list">
                     <li class="filter-item placeholder-item" data-category="poster" data-countable="false">
