@@ -8495,6 +8495,45 @@
 
     .development-card .project-body .project-resource-links {
       margin-top: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    }
+
+    .development-guide,
+    .development-video {
+      margin-top: 16px;
+    }
+
+    .development-guide h4,
+    .development-video h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .development-guide ul {
+      padding-inline-start: 1.4em;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .development-video video {
+      display: block;
+      width: 100%;
+      max-height: 65vh;
+      max-height: 65dvh;
+      border-radius: 12px;
+      background: #101010;
+    }
+
+    .development-video .development-video-download {
+      display: inline-block;
+      margin-top: 8px;
+    }
+
+    .development-card .development-access {
+      font-size: 0.9rem;
+      margin: 14px 0 0;
+      font-weight: 600;
     }
 
     @media (max-width: 620px) {
@@ -8804,6 +8843,10 @@
         developmentsPending: "Les outils sélectionnés seront présentés ici.",
         developmentOpen: "Accéder à l'outil",
         developmentCode: "Voir le dépôt",
+        developmentGuide: "Cas d’usage",
+        developmentVideo: "Guide vidéo",
+        developmentRestricted: "Accès réservé au laboratoire",
+        developmentVideoDownload: "Télécharger la vidéo",
         contact: "Contact",
         copy: "Copier",
         copied: "Copié",
@@ -9011,6 +9054,10 @@
         developmentsPending: "Selected tools will be presented here.",
         developmentOpen: "Open the tool",
         developmentCode: "View repository",
+        developmentGuide: "Use cases",
+        developmentVideo: "Video guide",
+        developmentRestricted: "Restricted to laboratory members",
+        developmentVideoDownload: "Download video",
         contact: "Contact",
         copy: "Copy",
         copied: "Copied",
@@ -9029,7 +9076,74 @@
     };
 
     const DEVELOPMENTS = [
-      /* Les outils sont renseignés après sélection. */
+      {
+        "name": "PhD Commons",
+        "url": "https://lucper01.github.io/PhD-Commons/",
+        "repository": "https://github.com/lucper01/PhD-Commons",
+        "fr": {
+          "category": "Parcours doctoral et méthodologie",
+          "description": "Une plateforme d’outils numériques pour organiser son doctorat, concevoir ses recherches et préparer la diffusion de ses travaux scientifiques.",
+          "guide": [
+            "Planifier les étapes de la thèse avec GantThesis et suivre ses formations avec PhDPass.",
+            "Préparer un protocole, estimer sa puissance statistique ou organiser ses données.",
+            "Concevoir ses supports de communication scientifique."
+          ]
+        },
+        "en": {
+          "category": "Doctoral studies and research methods",
+          "description": "A collection of digital tools to organise doctoral studies, design research and prepare scientific communication.",
+          "guide": [
+            "Plan thesis milestones with GantThesis and track training with PhDPass.",
+            "Prepare a research protocol, estimate statistical power or organise data.",
+            "Create materials for scientific communication."
+          ]
+        }
+      },
+      {
+        "name": "Lab Inventory",
+        "restricted": true,
+        "fr": {
+          "category": "Gestion des ressources de laboratoire",
+          "description": "Une application de gestion des équipements, des consommables et des stocks de laboratoire, permettant de centraliser leur localisation, leur suivi et leur traçabilité.",
+          "guide": [
+            "Enregistrer un équipement ou un consommable et lui associer un emplacement.",
+            "Identifier un article par QR code et enregistrer les mouvements de stock.",
+            "Suivre les prêts, la maintenance et les opérations d’inventaire."
+          ]
+        },
+        "en": {
+          "category": "Laboratory resource management",
+          "description": "An application for managing laboratory equipment, consumables and stock, centralising their locations, monitoring and traceability.",
+          "guide": [
+            "Register equipment or consumables and assign a location.",
+            "Identify an item using a QR code and record stock movements.",
+            "Track loans, maintenance and inventory checks."
+          ]
+        }
+      },
+      {
+        "name": "NeuroCanvas",
+        "url": "https://lucper01.github.io/NeuroCanvas/",
+        "repository": "https://github.com/lucper01/NeuroCanvas",
+        "fr": {
+          "category": "Analyse et visualisation des signaux physiologiques",
+          "description": "Un environnement de travail scientifique pour explorer, traiter et visualiser des signaux physiologiques (EEG, ECG, EDA, respiration, etc.), en recherche comme en enseignement.",
+          "guide": [
+            "Importer un enregistrement ou explorer des signaux synthétiques.",
+            "Appliquer des filtres, visualiser le spectre fréquentiel et segmenter les signaux en epochs.",
+            "Examiner la qualité des signaux et exporter les résultats."
+          ]
+        },
+        "en": {
+          "category": "Physiological signal analysis and visualisation",
+          "description": "A scientific workbench for exploring, processing and visualising physiological signals (EEG, ECG, EDA, respiration, etc.) in research and teaching.",
+          "guide": [
+            "Import a recording or explore synthetic signals.",
+            "Apply filters, inspect the frequency spectrum and segment signals into epochs.",
+            "Assess signal quality and export results."
+          ]
+        }
+      }
     ];
 
     const PROJECTS = [
@@ -9953,6 +10067,7 @@ const TEACHING = [
 
     function developmentCard(tool, data) {
       const copy = tool[currentLanguage];
+      const video = tool.video?.[currentLanguage] || tool.video?.fr || tool.video?.en;
       return `
         <details class="project-card development-card">
           <summary class="project-summary">
@@ -9967,10 +10082,23 @@ const TEACHING = [
           </summary>
           <div class="project-body">
             <p>${escapeHtml(copy.description)}</p>
-            <div class="project-resource-links">
+            ${copy.guide?.length ? `<div class="development-guide">
+              <h4>${escapeHtml(data.developmentGuide)}</h4>
+              <ul>${copy.guide.map(step => `<li>${escapeHtml(step)}</li>`).join("")}</ul>
+            </div>` : ""}
+            ${video?.src ? `<div class="development-video">
+              <h4>${escapeHtml(data.developmentVideo)}</h4>
+              <video controls playsinline preload="none" aria-label="${escapeHtml(tool.name + " : " + data.developmentVideo)}"${video.poster ? ` poster="${escapeHtml(video.poster)}"` : ""}>
+                <source src="${escapeHtml(video.src)}" type="video/mp4">
+                ${(video.captions || []).map(track => `<track kind="captions" src="${escapeHtml(track.src)}" srclang="${escapeHtml(track.lang)}" label="${escapeHtml(track.label)}"${track.lang === currentLanguage ? " default" : ""}>`).join("")}
+              </video>
+              <a class="development-video-download" href="${escapeHtml(video.src)}" download>${escapeHtml(data.developmentVideoDownload)}</a>
+            </div>` : ""}
+            ${tool.url || tool.repository ? `<div class="project-resource-links">
               ${tool.url ? `<a class="project-link" href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.developmentOpen)}</a>` : ""}
               ${tool.repository ? `<a class="project-link" href="${escapeHtml(tool.repository)}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.developmentCode)}</a>` : ""}
-            </div>
+            </div>` : ""}
+            ${tool.restricted ? `<p class="development-access">${escapeHtml(data.developmentRestricted)}</p>` : ""}
           </div>
         </details>
       `;
