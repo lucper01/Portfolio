@@ -8886,10 +8886,10 @@
     }
 
     /* Keep a single fixed vertical dock position and size from the hero
-       through the footer, leaving the photograph lane free. */
+       through the footer. */
     @media (min-width: 1181px) {
       body:not(.recruitment-mode) .recruitment-mode-dock.is-vertical-dock {
-        left: 6px !important;
+        left: 18px !important;
       }
       body:not(.recruitment-mode) .recruitment-mode-dock.is-vertical-dock button {
         transform: rotate(180deg) !important;
@@ -11358,8 +11358,8 @@ const TEACHING = [
       const menuEdge = width > 1180 ? (parseFloat(rootStyle.getPropertyValue("--side-nav-edge")) || 12) : 0;
       const gap = 14;
       const laneFor = (placement, frame) => {
-        // The fixed vertical participant button occupies x = 6..52
-        // throughout the portfolio. Reserve that space rather than covering photos.
+        // Preserve the established photo lane even on narrower desktops.
+        // The fixed dock at x = 18..64 may cover a small part of its edge.
         const start = placement.side === "left" ? (width > 1180 ? 54 : gap) : frame.right + gap;
         const leftGap = frame.left >= 54 + 154 + gap ? gap : 5;
         const end = placement.side === "left" ? frame.left - leftGap : width - menuWidth - menuEdge - gap;
