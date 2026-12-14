@@ -9416,8 +9416,24 @@
       color: var(--cream) !important;
     }
 
-    html:is([data-color-palette="editor"], [data-color-palette="reader"]) body.dark-mode:not(.a11y-high-contrast) .portrait-button:not(.secondary) {
+    /* CV: pair an opaque light surface with the dark ink of the chosen palette.
+       The generic dark-mode text token is light and must not be used here. */
+    body.dark-mode:not(.a11y-high-contrast) header .portrait-button:not(.secondary) {
+      background: rgb(var(--tone-dceee3)) !important;
       color: rgb(var(--tone-0b2f23)) !important;
+      -webkit-text-fill-color: rgb(var(--tone-0b2f23)) !important;
+      border-color: rgb(var(--tone-dceee3)) !important;
+    }
+
+    body.dark-mode:not(.a11y-high-contrast) header .portrait-button:not(.secondary):is(:hover, :focus-visible, :active) {
+      background: rgb(var(--tone-fbf7ed)) !important;
+      color: rgb(var(--tone-0b2f23)) !important;
+      border-color: rgb(var(--tone-fbf7ed)) !important;
+    }
+
+    body.dark-mode:not(.a11y-high-contrast) header .portrait-button:not(.secondary):focus-visible {
+      outline: 2px solid rgb(var(--tone-dceee3));
+      outline-offset: 3px;
     }
 
     html:is([data-color-palette="editor"], [data-color-palette="reader"]) body.dark-mode:not(.a11y-high-contrast) .section-title h2::after {
