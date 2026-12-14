@@ -8885,13 +8885,14 @@
       .side-progress.is-expanded a { padding: 7px 8px; }
     }
 
-    /* Preserve the header's vertical button dimensions throughout the page.
-       Only the existing edge position changes to keep the photographs clear. */
+    /* Keep a single fixed vertical dock position and size from the hero
+       through the footer, leaving the photograph lane free. */
     @media (min-width: 1181px) {
-      body.show-side-progress:not(.recruitment-mode) .recruitment-mode-dock.is-vertical-dock {
+      body:not(.recruitment-mode) .recruitment-mode-dock.is-vertical-dock {
         left: 6px !important;
       }
-      body.show-side-progress:not(.recruitment-mode) .recruitment-mode-dock button {
+      body:not(.recruitment-mode) .recruitment-mode-dock.is-vertical-dock button {
+        transform: rotate(180deg) !important;
         transition-property: opacity, background, box-shadow !important;
       }
     }
@@ -11358,7 +11359,7 @@ const TEACHING = [
       const gap = 14;
       const laneFor = (placement, frame) => {
         // The fixed vertical participant button occupies x = 6..52
-        // below the hero. Reserve that space rather than covering photos.
+        // throughout the portfolio. Reserve that space rather than covering photos.
         const start = placement.side === "left" ? (width > 1180 ? 54 : gap) : frame.right + gap;
         const leftGap = frame.left >= 54 + 154 + gap ? gap : 5;
         const end = placement.side === "left" ? frame.left - leftGap : width - menuWidth - menuEdge - gap;
@@ -12099,7 +12100,11 @@ const TEACHING = [
       currentSectionKey = sectionKey || currentSectionKey;
 
       document.querySelectorAll("nav.site-nav a, .side-progress a").forEach((link) => {
-        link.classList.toggle("active", link.dataset.sectionKey === currentSectionKey);
+        const active = link.dataset.sectionKey === currentSectionKey;
+        link.classList.toggle("active", active);
+        if (active) {
+          if (link.getAttribute("aria-current") !== "location") link.setAttribute("aria-current", "location");
+        } else if (link.hasAttribute("aria-current")) link.removeAttribute("aria-current");
       });
 
       updateSectionProgressIndicator();
@@ -12108,28 +12113,22 @@ const TEACHING = [
 
 
     function updateSectionProgressIndicator() {
-      document.querySelectorAll(".side-progress a").forEach((link) => {
-        link.style.setProperty("--section-progress", "0%");
+      const section = currentSectionKey && currentSectionKey !== "top"
+        ? document.getElementById(sectionId(currentSectionKey)) : null;
+      let progress = 0;
+      if (section) {
+        const start = section.offsetTop - 140;
+        const end = section.offsetTop + section.offsetHeight - window.innerHeight * 0.45;
+        const denominator = Math.max(end - start, 1);
+        progress = Math.max(0, Math.min(1, (window.scrollY - start) / denominator));
+      }
+      document.querySelectorAll(".side-progress a").forEach(link => {
+        const value = link.dataset.sectionKey === currentSectionKey
+          ? `${Math.round(progress * 100)}%` : "0%";
+        if (link.style.getPropertyValue("--section-progress") !== value) {
+          link.style.setProperty("--section-progress", value);
+        }
       });
-
-      if (!currentSectionKey || currentSectionKey === "top") {
-        return;
-      }
-
-      const section = document.getElementById(sectionId(currentSectionKey));
-      const activeLink = document.querySelector(`.side-progress a[data-section-key="${currentSectionKey}"]`);
-
-      if (!section || !activeLink) {
-        return;
-      }
-
-      const start = section.offsetTop - 140;
-      const end = section.offsetTop + section.offsetHeight - window.innerHeight * 0.45;
-      const denominator = Math.max(end - start, 1);
-      const rawProgress = (window.scrollY - start) / denominator;
-      const progress = Math.max(0, Math.min(1, rawProgress));
-
-      activeLink.style.setProperty("--section-progress", `${Math.round(progress * 100)}%`);
     }
 
 
@@ -12192,28 +12191,39 @@ const TEACHING = [
 
 
     function detectCurrentSection() {
-      if (window.scrollY < 260) {
+      if (document.body.classList.contains("recruitment-mode")) {
+        updateActiveNavigation("recruitment");
+        return;
+      }
+
+      // The active section is the most recent visible section whose start
+      // has passed the reading line. Keep it across the following gap,
+      // rather than choosing whichever heading happens to be nearest.
+      const readingLine = Math.min(140, window.innerHeight * 0.30);
+      const sections = [...document.querySelectorAll("main > section[data-section]")]
+        .map(section => ({ section, rect: section.getBoundingClientRect() }))
+        .filter(({ rect }) => rect.width > 0 && rect.height > 0);
+      if (!sections.length) {
         updateActiveNavigation("top");
         return;
       }
 
-      const visibleSections = document.querySelectorAll("[data-section]");
-      let bestSection = null;
-      let bestDistance = Infinity;
-
-      visibleSections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-        const distance = Math.abs(rect.top - 120);
-
-        if (rect.top < window.innerHeight * 0.65 && distance < bestDistance) {
-          bestSection = section;
-          bestDistance = distance;
-        }
-      });
-
-      if (bestSection) {
-        updateActiveNavigation(bestSection.dataset.section);
+      const hero = document.getElementById(`${currentLanguage}-top`);
+      let active = hero && hero.getBoundingClientRect().bottom <= 80
+        ? sections[0].section.dataset.section : "top";
+      for (const { section, rect } of sections) {
+        if (rect.top <= readingLine) active = section.dataset.section;
+        else break;
       }
+
+      // The final section may not reach the reading line on a tall screen.
+      const last = sections[sections.length - 1];
+      const scrollHeight = document.scrollingElement?.scrollHeight || document.documentElement.scrollHeight;
+      if (window.scrollY + window.innerHeight >= scrollHeight - 2 && last.rect.top < window.innerHeight) {
+        active = last.section.dataset.section;
+      }
+
+      updateActiveNavigation(active);
     }
 
     function getItemCategories(item) {
@@ -12938,7 +12948,10 @@ const TEACHING = [
         if (event.target === researchDialog) researchDialog.close();
       });
       document.querySelectorAll("main details").forEach(details => {
-        details.addEventListener("toggle", scheduleResearchVisuals);
+        details.addEventListener("toggle", () => {
+          scheduleResearchVisuals();
+          requestAnimationFrame(detectCurrentSection);
+        });
       });
       document.querySelectorAll(".development-card").forEach(card => {
         card.addEventListener("toggle", () => {
@@ -13159,12 +13172,12 @@ const TEACHING = [
       detectCurrentSection();
       updateStickySearchDensity();
       updateSideProgressVisibility();
-      updateSectionProgressIndicator();
       backToTopButton.classList.toggle("visible", window.scrollY > 500);
     });
 
     window.addEventListener("resize", () => {
       revealVisibleElements();
+      detectCurrentSection();
       updateSideProgressVisibility();
     });
 
