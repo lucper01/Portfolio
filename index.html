@@ -8535,6 +8535,13 @@
       margin-top: 8px;
     }
 
+    /* Keep floating portfolio controls out of the video playback area. */
+    .video-guide-obscured {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
     .development-card .development-access {
       font-size: 0.9rem;
       margin: 14px 0 0;
@@ -11274,6 +11281,21 @@ const TEACHING = [
     }
 
 
+    function updateVideoGuideOverlays() {
+      const videos = [...document.querySelectorAll(".development-card[open] video")]
+        .map(video => video.getBoundingClientRect())
+        .filter(rect => rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight);
+
+      document.querySelectorAll(".side-progress, .recruitment-mode-dock, .portfolio-search, .top-controls, .back-to-top").forEach(control => {
+        const rect = control.getBoundingClientRect();
+        const overlaps = rect.width > 0 && rect.height > 0 && videos.some(video =>
+          rect.right > video.left && rect.left < video.right &&
+          rect.bottom > Math.max(0, video.top) && rect.top < Math.min(window.innerHeight, video.bottom)
+        );
+        control.classList.toggle("video-guide-obscured", overlaps && !control.contains(document.activeElement));
+      });
+    }
+
     function updateSideProgressVisibility() {
       const hero = document.getElementById(`${currentLanguage}-top`);
       const sideProgress = document.querySelector(".side-progress");
@@ -11288,6 +11310,7 @@ const TEACHING = [
 
       document.body.classList.toggle("show-side-progress", shouldShow);
       sideProgress.setAttribute("aria-hidden", String(!shouldShow));
+      updateVideoGuideOverlays();
     }
 
     function updateStickySearchDensity() {
@@ -12011,6 +12034,11 @@ const TEACHING = [
     }
 
     function updateDynamicBindings() {
+      document.querySelectorAll(".development-card").forEach(card => {
+        card.addEventListener("toggle", () => requestAnimationFrame(updateVideoGuideOverlays));
+      });
+      requestAnimationFrame(updateVideoGuideOverlays);
+
       document.querySelectorAll("[data-open-recruitment]").forEach((link) => {
         link.addEventListener("click", (event) => {
           event.preventDefault();
