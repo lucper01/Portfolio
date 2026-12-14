@@ -8553,7 +8553,9 @@
     }
 
 
-    /* Small, staggered illustrations scroll naturally beside the main panels. */
+    /* Small, staggered illustrations scroll naturally beside the main panels.
+       They stay below the fixed navigation, participation dock and controls:
+       these foreground elements cover only the portion they actually overlap. */
     .research-visual-layer {
       position: absolute;
       inset: 0 0 auto;
@@ -8575,12 +8577,6 @@
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-    }
-
-    .research-visual-rail.is-occluded {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
     }
 
     .research-visual-rail.research-visual-mark {
@@ -8911,7 +8907,7 @@
     /* Both photograph lanes share the same width, including device photos.
        On mid-size desktops balance the main frame within the space left by
        the compact navigation, without changing its width or the header. */
-    @media (min-width: 1560px) and (max-width: 1719px) and (min-height: 760px) {
+    @media (min-width: 1560px) and (max-width: 1719px) {
       main { left: clamp(-30px, calc((100vw - 1720px) * 0.1875), 0px); }
     }
 
@@ -8941,11 +8937,6 @@
        cards, show their existing inline equivalents instead. */
     body.research-inline-layout .research-visual-rail { display: none !important; }
     body.research-inline-layout .research-inline-strip { display: grid; }
-
-    @media (max-width: 1559px), (max-height: 759px) {
-      .research-visual-rail { display: none !important; }
-      .research-inline-strip { display: grid; }
-    }
 
     @media (max-width: 520px) {
       .research-inline-strip { width: min(94%, 295px); margin: -17px auto 24px 2%; }
@@ -11289,11 +11280,10 @@ const TEACHING = [
       if (!layer) return;
       const rails = [...layer.querySelectorAll(".research-visual-rail")];
       const width = window.innerWidth;
-      const height = window.innerHeight;
-      const hide = rail => { rail.hidden = true; rail.classList.remove("is-positioned", "is-occluded"); };
+      const hide = rail => { rail.hidden = true; rail.classList.remove("is-positioned"); };
       const rootStyle = getComputedStyle(document.documentElement);
-      const menuWidth = parseFloat(rootStyle.getPropertyValue("--side-nav-rest-width")) || 48;
-      const menuEdge = parseFloat(rootStyle.getPropertyValue("--side-nav-edge")) || 12;
+      const menuWidth = width > 1180 ? (parseFloat(rootStyle.getPropertyValue("--side-nav-rest-width")) || 48) : 0;
+      const menuEdge = width > 1180 ? (parseFloat(rootStyle.getPropertyValue("--side-nav-edge")) || 12) : 0;
       const gap = 14;
       const laneFor = (placement, frame) => {
         const start = placement.side === "left" ? gap : frame.right + gap;
@@ -11308,7 +11298,7 @@ const TEACHING = [
       const photoLanes = placements.filter(({ placement, anchor }) => placement.key && anchor)
         .map(({ placement, anchor }) => laneFor(placement, anchor.getBoundingClientRect()).width);
       const commonWidth = Math.floor(Math.min(200, ...photoLanes));
-      const inline = width < 1560 || height < 760 || commonWidth < 154;
+      const inline = commonWidth < 154;
       document.body.classList.toggle("research-inline-layout", inline);
       layer.classList.toggle("is-compact", commonWidth < 180);
       if (document.body.classList.contains("recruitment-mode")) {
@@ -11342,15 +11332,6 @@ const TEACHING = [
       });
       equaliseRightCards(rightFigures, layer, "rail:" + commonWidth + ":" + a11y);
       const origin = layer.getBoundingClientRect();
-      const blockers = [...document.querySelectorAll(".top-controls, .portfolio-search, .side-progress, .recruitment-mode-dock, .back-to-top, [data-accessibility-panel]")]
-        .filter(el => {
-          const style = getComputedStyle(el);
-          return style.display !== "none" && style.visibility !== "hidden" && parseFloat(style.opacity || "1") > 0.05;
-        }).map(el => el.getBoundingClientRect())
-        .filter(rect => rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < height);
-      const videos = [...document.querySelectorAll(".development-card[open] video")].map(video => video.getBoundingClientRect())
-        .filter(rect => rect.height > 0 && Math.min(height, rect.bottom) - Math.max(0, rect.top) > 100);
-      const covered = (a,b) => a.right > b.left - 10 && a.left < b.right + 10 && a.bottom > b.top - 10 && a.top < b.bottom + 10;
       placements.forEach(({ rail, placement, anchor }) => {
         if (!anchor) { hide(rail); return; }
         const frame = anchor.getBoundingClientRect();
@@ -11367,11 +11348,8 @@ const TEACHING = [
         rail.style.left = Math.round(x - origin.left) + "px";
         rail.style.top = Math.round(y - origin.top) + "px";
         rail.classList.add("is-positioned");
-        const rect = rail.getBoundingClientRect();
-        // Floating navigation always has priority; a card fades away only while it would overlap.
-        const inView = rect.bottom > 0 && rect.top < height;
-        const occluded = inView && (blockers.some(blocker => covered(rect, blocker)) || videos.length > 0);
-        rail.classList.toggle("is-occluded", occluded);
+        // Never hide a card merely because a foreground control or a video
+        // is on screen. The existing z-index hierarchy clips only overlaps.
       });
     }
 
