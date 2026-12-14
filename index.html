@@ -8552,6 +8552,209 @@
       pointer-events: none !important;
     }
 
+
+    /* Small, staggered illustrations scroll naturally beside the main panels. */
+    .research-visual-layer {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .research-visual-rail {
+      position: absolute;
+      width: 200px;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .research-visual-rail.is-positioned {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .research-visual-rail.is-occluded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .research-visual-rail.research-visual-mark {
+      pointer-events: none;
+      color: var(--green-main);
+    }
+
+    .research-visual-mark .research-figure-icon {
+      display: block;
+      width: 100%;
+      height: auto;
+      opacity: 0.48;
+      padding: 5px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      background: rgba(243, 250, 245, 0.22);
+    }
+
+    body.dark-mode .research-visual-mark .research-figure-icon {
+      background: rgba(11, 47, 35, 0.22);
+    }
+
+    .research-visual-rail[hidden], .research-inline-strip[hidden] { display: none !important; }
+
+    .research-figure {
+      margin: 0;
+      min-width: 0;
+      padding: 8px;
+      border: 1px solid rgba(31, 111, 80, 0.18);
+      border-radius: 17px;
+      background: rgba(248, 252, 248, 0.92);
+      box-shadow: 0 7px 23px rgba(11, 47, 35, 0.10);
+      color: var(--text);
+    }
+
+    .research-figure-media {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 10px;
+      background: rgba(220, 238, 227, 0.72);
+    }
+
+    .research-figure-media img {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      display: block;
+      object-fit: cover;
+    }
+
+    .research-figure--device .research-figure-media img {
+      object-fit: contain;
+      padding: 5px;
+      filter: drop-shadow(0 3px 4px rgba(11, 47, 35, 0.14));
+    }
+
+    .research-figure--signal .research-figure-media {
+      background: #f5faf5;
+    }
+
+    .research-figure--signal .research-figure-media img {
+      object-fit: contain;
+    }
+
+    .research-figure--cabin .research-figure-media img {
+      object-position: center 70%;
+    }
+
+    .research-figure--photo .research-figure-media img {
+      filter: saturate(0.90);
+    }
+
+    .research-figure figcaption {
+      display: grid;
+      grid-template-columns: 19px minmax(0, 1fr);
+      gap: 6px;
+      align-items: start;
+      padding: 7px 2px 2px;
+      line-height: 1.28;
+      text-align: left;
+    }
+
+    .research-figure-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--green-main);
+    }
+
+    .research-figure-copy strong {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 720;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .research-figure-note, .research-figure-credit {
+      display: block;
+      font-size: 0.65rem;
+      margin-top: 3px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .research-figure-credit a {
+      color: var(--green-main);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    body.dark-mode .research-figure {
+      background: rgba(15, 42, 30, 0.94);
+      border-color: rgba(159, 211, 177, 0.32);
+      box-shadow: 0 7px 23px rgba(0, 0, 0, 0.24);
+    }
+
+    body.dark-mode .research-figure--device .research-figure-media {
+      background: #bed6c7;
+    }
+
+    body.a11y-high-contrast .research-figure {
+      border: 2px solid currentColor;
+      background: var(--green-pale);
+      box-shadow: none;
+    }
+
+    .research-inline-strip {
+      display: none;
+      width: min(100%, 310px);
+      margin: -16px auto 28px 3%;
+      padding: 0;
+    }
+
+    .research-inline-strip.is-right { margin-left: auto; margin-right: 3%; }
+
+    .research-inline-strip .research-figure {
+      display: grid;
+      grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+    }
+    .research-inline-strip .research-figure figcaption { padding: 2px 0; }
+
+    .research-inline-strip .research-figure-copy strong { font-size: 0.82rem; }
+    .research-inline-strip .research-figure-note,
+    .research-inline-strip .research-figure-credit { font-size: 0.72rem; }
+
+    @media (max-width: 1479px), (max-height: 759px) {
+      .research-visual-rail { display: none !important; }
+      .research-inline-strip { display: grid; }
+    }
+
+    @media (max-width: 520px) {
+      .research-inline-strip { width: min(94%, 295px); margin: -17px auto 24px 2%; }
+      .research-inline-strip.is-right { margin-left: auto; margin-right: 2%; }
+      .research-inline-strip .research-figure { padding: 6px; border-radius: 12px; }
+      .research-inline-strip .research-figure figcaption { grid-template-columns: 15px minmax(0, 1fr); gap: 4px; padding: 6px 1px 1px; }
+      .research-inline-strip .research-figure-icon { width: 15px; height: 15px; }
+      .research-inline-strip .research-figure-copy strong { font-size: 0.75rem; }
+      .research-inline-strip .research-figure-note,
+      .research-inline-strip .research-figure-credit { font-size: 0.66rem; }
+    }
+
+    body.recruitment-mode .research-visual-rail,
+    body.recruitment-mode .research-inline-strip { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .research-visual-rail { transition: none; }
+    }
+    body.a11y-reduce-motion .research-visual-rail { transition: none; }
+
     .development-card .development-access {
       font-size: 0.9rem;
       margin: 14px 0 0;
@@ -9817,6 +10020,123 @@ const TEACHING = [
       }
     ];
 
+    const RESEARCH_VISUALS = {
+      "sniff": {
+        "file": "sniff-0.webp",
+        "kind": "device",
+        "icon": "olfaction",
+        "fr": {
+          "title": "Olfactomètre Sniff-0",
+          "alt": "Olfactomètre CyNexo Sniff-0 dans sa mallette ouverte, détouré.",
+          "note": "Diffusion contrôlée des odeurs",
+          "credit": "CyNexo · photo détourée"
+        },
+        "en": {
+          "title": "Sniff-0 olfactometer",
+          "alt": "CyNexo Sniff-0 olfactometer in its open case, with the background removed.",
+          "note": "Controlled odour delivery",
+          "credit": "CyNexo · background removed"
+        },
+        "source": "https://www.cynexo.com/portfolio/sniff-0-olfactometer/"
+      },
+      "spir": {
+        "file": "spir-0.webp",
+        "kind": "device",
+        "icon": "breath",
+        "fr": {
+          "title": "Capteur Spir-0",
+          "alt": "Boîtier CyNexo Spir-0 de mesure de la respiration, détouré.",
+          "note": "Mesure du cycle respiratoire",
+          "credit": "CyNexo · photo détourée"
+        },
+        "en": {
+          "title": "Spir-0 monitor",
+          "alt": "CyNexo Spir-0 respiratory monitor, with the background removed.",
+          "note": "Respiratory cycle measurement",
+          "credit": "CyNexo · background removed"
+        },
+        "source": "https://www.cynexo.com/portfolio/spir-0-breathing-cycle-monitor/"
+      },
+      "resp": {
+        "file": "respiration.webp",
+        "kind": "signal",
+        "icon": "wave",
+        "fr": {
+          "title": "Cycle respiratoire",
+          "alt": "Extrait du tracé respiratoire Spir-0 ; les phases inspiratoires et expiratoires sont distinguées en vert et rose.",
+          "note": "Spir-0 · inspiration / expiration"
+        },
+        "en": {
+          "title": "Respiratory cycle",
+          "alt": "Excerpt of a Spir-0 respiratory trace; inhalation and exhalation phases are indicated in green and pink.",
+          "note": "Spir-0 · inhalation / exhalation"
+        }
+      },
+      "bio": {
+        "file": "biopac.webp",
+        "kind": "signal",
+        "icon": "pulse",
+        "fr": {
+          "title": "Signaux EDA · ECG · BPM",
+          "alt": "Extraits synchrones des signaux électrodermal, électrocardiographique et de fréquence cardiaque, dans AcqKnowledge.",
+          "note": "BIOPAC · AcqKnowledge"
+        },
+        "en": {
+          "title": "EDA · ECG · BPM signals",
+          "alt": "Synchronous excerpts of electrodermal activity, electrocardiography and heart rate in AcqKnowledge.",
+          "note": "BIOPAC · AcqKnowledge"
+        }
+      },
+      "cabin": {
+        "file": "cabine-eeg.webp",
+        "kind": "photo cabin",
+        "icon": "eeg",
+        "fr": {
+          "title": "Installation EEG en cabine",
+          "alt": "Exemple d’installation expérimentale en cabine : personne vue de dos portant un bonnet EEG devant un écran et un casque audio.",
+          "note": "Préparation expérimentale"
+        },
+        "en": {
+          "title": "EEG setup in the booth",
+          "alt": "Example experimental booth setup: a person seen from behind wearing an EEG cap, facing a screen with headphones nearby.",
+          "note": "Experimental preparation"
+        }
+      },
+      "outreach": {
+        "file": "nuit-chercheurs.webp",
+        "kind": "photo",
+        "icon": "people",
+        "fr": {
+          "title": "Nuit européenne des chercheurs",
+          "alt": "Démonstration d’un dispositif de mesure physiologique lors de la Nuit européenne des chercheurs.",
+          "note": "Médiation scientifique · 25 sept. 2026",
+          "credit": "Photo : V. Arbelet"
+        },
+        "en": {
+          "title": "European Researchers’ Night",
+          "alt": "Demonstration of physiological measurement equipment during European Researchers’ Night.",
+          "note": "Science outreach · 25 Sep 2026",
+          "credit": "Photo: V. Arbelet"
+        }
+      }
+    };
+
+    // Stagger the real photographs and signals along the page; no paired carousel.
+    const RESEARCH_PLACEMENTS = [
+      { key: "cabin", anchor: "top", side: "left", fraction: 0.15, width: 204, offset: 0.42 },
+      { key: "sniff", anchor: "top", side: "right", fraction: 0.61, width: 210, offset: 0.60 },
+      { key: "spir", anchor: "about", side: "right", fraction: 0.04, width: 182, offset: 0.42 },
+      { icon: "eeg", anchor: "team", side: "left", fraction: 0.40, width: 40, offset: 0.60 },
+      { key: "resp", anchor: "thesis", side: "left", fraction: 0.045, width: 205, offset: 0.58 },
+      { key: "bio", anchor: "thesis", side: "right", fraction: 0.61, width: 210, offset: 0.34 },
+      { icon: "breath", anchor: "side", side: "left", fraction: 0.42, width: 44, offset: 0.36 },
+      { icon: "wave", anchor: "training", side: "right", fraction: 0.38, width: 44, offset: 0.64 },
+      { key: "outreach", anchor: "publications", side: "left", fraction: 0.04, width: 208, offset: 0.46 },
+      { icon: "pulse", anchor: "developments", side: "right", fraction: 0.24, width: 38, offset: 0.45 }
+    ];
+
+    let researchVisualFrame = 0;
+
     const SECTIONS = [
       { key: "about", number: "01" },
       { key: "team", number: "02" },
@@ -10612,6 +10932,106 @@ const TEACHING = [
     }
 
 
+    function researchIcon(name) {
+      const paths = {
+        olfaction: '<path d="M12 3c-1.6 3.2-2.4 6.1-3.1 8.5l-1.3 2.4a1.8 1.8 0 0 0 1.6 2.7h2.1M8.8 17.5c1.1 2.2 4.4 2.4 6.1.4 1.7 1.6 4.2.7 4.2-1.5"/><path d="M3 9c2-1.5 3.5-1.5 5.2-.3M3 13c1.2-.9 2.4-.9 3.4-.5"/>',
+        breath: '<path d="M3 7h12a3 3 0 1 0-3-3M3 12h16a2.5 2.5 0 1 1-2.5 2.5M3 17h10a3 3 0 1 1-3 3"/>',
+        wave: '<path d="M2 12c2.5 0 2.5-7 5-7s2.5 14 5 14 2.5-14 5-14 2.5 7 5 7"/>',
+        pulse: '<path d="M2 12h4l2-4 3 10 3-14 3 8h5"/>',
+        eeg: '<path d="M6 17c-2-2-2.8-4.8-1.6-7.7A8.4 8.4 0 0 1 20 12v4l-3 1v4M8 5l2 5 5-2 2 6M10 10l-2 5"/><circle cx="8" cy="5" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="15" cy="8" r="1.5"/><circle cx="17" cy="14" r="1.5"/>',
+        people: '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20v-3a5.5 5.5 0 0 1 11 0v3M15 14a4.5 4.5 0 0 1 6.5 4v2"/>'
+      };
+      return '<svg class="research-figure-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || paths.wave) + '</svg>';
+    }
+
+    function researchFigure(key) {
+      const visual = RESEARCH_VISUALS[key];
+      if (!visual) return "";
+      const copy = visual[currentLanguage];
+      const classes = visual.kind.split(" ").map(kind => "research-figure--" + kind).join(" ");
+      const credit = copy.credit
+        ? '<small class="research-figure-credit">' + (visual.source
+          ? '<a href="' + escapeHtml(visual.source) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(copy.credit) + '</a>'
+          : escapeHtml(copy.credit)) + '</small>'
+        : "";
+      return '<figure class="research-figure ' + classes + '" data-research-visual="' + escapeHtml(key) + '">' +
+        '<div class="research-figure-media"><img src="assets/research-visuals/' + escapeHtml(visual.file) + '" alt="' + escapeHtml(copy.alt) + '" loading="lazy" decoding="async"></div>' +
+        '<figcaption>' + researchIcon(visual.icon) + '<span class="research-figure-copy"><strong>' + escapeHtml(copy.title) + '</strong><small class="research-figure-note">' + escapeHtml(copy.note) + '</small>' + credit + '</span></figcaption></figure>';
+    }
+
+    function researchInlineStrip(key, side) {
+      const label = currentLanguage === "fr" ? "Illustration des activités de recherche" : "Research activity illustration";
+      return '<aside class="research-inline-strip' + (side === "right" ? " is-right" : "") + '" aria-label="' + escapeHtml(label) + '">' + researchFigure(key) + '</aside>';
+    }
+
+    function scheduleResearchVisuals() {
+      if (researchVisualFrame) return;
+      researchVisualFrame = requestAnimationFrame(() => {
+        researchVisualFrame = 0;
+        updateResearchVisuals();
+      });
+    }
+
+    function researchVisualLayer() {
+      const label = currentLanguage === "fr" ? "Illustrations des activités de recherche" : "Research activity illustrations";
+      return '<div class="research-visual-layer" aria-label="' + escapeHtml(label) + '">' +
+        RESEARCH_PLACEMENTS.map((placement, index) =>
+          '<aside class="research-visual-rail' + (placement.icon ? ' research-visual-mark' : '') + '" data-placement="' + index + '"' + (placement.icon ? ' aria-hidden="true"' : '') + ' hidden>' +
+          (placement.key ? researchFigure(placement.key) : researchIcon(placement.icon)) + '</aside>'
+        ).join("") + '</div>';
+    }
+
+    function updateResearchVisuals() {
+      const layer = document.querySelector(".research-visual-layer");
+      if (!layer) return;
+      const rails = [...layer.querySelectorAll(".research-visual-rail")];
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const hide = rail => { rail.hidden = true; rail.classList.remove("is-positioned", "is-occluded"); };
+      if (width < 1480 || height < 760 || document.body.classList.contains("recruitment-mode")) {
+        rails.forEach(hide);
+        return;
+      }
+      const origin = layer.getBoundingClientRect();
+      const blockers = [...document.querySelectorAll(".top-controls, .portfolio-search, .side-progress, .recruitment-mode-dock, .back-to-top, [data-accessibility-panel]")]
+        .filter(el => {
+          const style = getComputedStyle(el);
+          return style.display !== "none" && style.visibility !== "hidden" && parseFloat(style.opacity || "1") > 0.05;
+        }).map(el => el.getBoundingClientRect())
+        .filter(rect => rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < height);
+      const videos = [...document.querySelectorAll(".development-card[open] video")].map(video => video.getBoundingClientRect())
+        .filter(rect => rect.height > 0 && Math.min(height, rect.bottom) - Math.max(0, rect.top) > 100);
+      const covered = (a,b) => a.right > b.left - 10 && a.left < b.right + 10 && a.bottom > b.top - 10 && a.top < b.bottom + 10;
+      rails.forEach(rail => {
+        const placement = RESEARCH_PLACEMENTS[Number(rail.dataset.placement)];
+        const anchor = placement.anchor === "top"
+          ? document.querySelector(".hero")
+          : document.getElementById(sectionId(placement.anchor));
+        if (!anchor) { hide(rail); return; }
+        const frame = anchor.getBoundingClientRect();
+        const gap = placement.side === "left" ? frame.left : width - frame.right;
+        if (frame.width <= 0 || gap < (placement.key ? 152 : 70)) { hide(rail); return; }
+        const cardWidth = Math.min(placement.width, Math.floor(gap - 28));
+        if (placement.key && cardWidth < 124) { hide(rail); return; }
+        rail.style.width = cardWidth + "px";
+        rail.hidden = false;
+        const cardHeight = rail.offsetHeight;
+        const freeX = Math.max(0, gap - cardWidth - 28);
+        const x = placement.side === "left"
+          ? 14 + freeX * placement.offset
+          : frame.right + 14 + freeX * placement.offset;
+        const y = frame.top + Math.max(0, frame.height - cardHeight) * placement.fraction;
+        rail.style.left = Math.round(x - origin.left) + "px";
+        rail.style.top = Math.round(y - origin.top) + "px";
+        rail.classList.add("is-positioned");
+        const rect = rail.getBoundingClientRect();
+        // Floating navigation always has priority; a card fades away only while it would overlap.
+        const inView = rect.bottom > 0 && rect.top < height;
+        const occluded = inView && (blockers.some(blocker => covered(rect, blocker)) || videos.length > 0);
+        rail.classList.toggle("is-occluded", occluded);
+      });
+    }
+
     function render(data) {
       document.documentElement.lang = data.lang;
 
@@ -10689,6 +11109,8 @@ const TEACHING = [
             <p class="lead about-lead">${formatAboutText(data.aboutText)}</p>
           </section>
 
+          ${researchInlineStrip("sniff", "right")}
+
           <section id="${sectionId("team")}" class="reveal" data-section="team">
             ${sectionHeader("02", data.teamTitle)}
             <article class="team-card">
@@ -10700,6 +11122,8 @@ const TEACHING = [
               </div>
             </article>
           </section>
+
+          ${researchInlineStrip("cabin", "left")}
 
           <section id="${sectionId("thesis")}" class="reveal" data-section="thesis">
             ${sectionHeader("03", data.thesisTitle)}
@@ -10753,7 +11177,9 @@ const TEACHING = [
               ${axisCard(2, data)}
             </div>
           </section>
-<section id="${sectionId("side")}" class="reveal" data-section="side">
+          ${researchInlineStrip("resp", "right")}
+
+          <section id="${sectionId("side")}" class="reveal" data-section="side">
             ${sectionHeader("04", data.projectsInCollab)}
 
             <details class="project-card">
@@ -10775,6 +11201,8 @@ const TEACHING = [
               </div>
             </details>
           </section>
+
+          ${researchInlineStrip("spir", "left")}
 
           <section id="${sectionId("training")}" class="reveal teaching-training-section" data-section="training">
             ${sectionHeader("05", data.trainingTitle)}
@@ -10815,6 +11243,8 @@ const TEACHING = [
               </div>
             </div>
           </section>
+
+          ${researchInlineStrip("bio", "right")}
 
           <section id="${sectionId("publications")}" class="reveal publications-communications-section" data-section="publications">
             ${sectionHeader("06", data.publications)}
@@ -10967,6 +11397,8 @@ const TEACHING = [
             </div>
           </section>
 
+          ${researchInlineStrip("outreach", "left")}
+
           <section id="${sectionId("developments")}" class="reveal developments-section" data-section="developments">
             ${sectionHeader("07", data.developmentsTitle)}
             <p class="lead">${escapeHtml(data.developmentsIntro)}</p>
@@ -11117,9 +11549,11 @@ const TEACHING = [
             <span class="version-note" data-version-note>${escapeHtml(getLastUpdateLabel(data))}</span>
           </div>
         </footer>
+        ${researchVisualLayer()}
       `;
 
       updateDynamicBindings();
+      scheduleResearchVisuals();
     }
 
     function updateStaticI18n(data) {
@@ -11262,6 +11696,7 @@ const TEACHING = [
       });
 
       updateSectionProgressIndicator();
+      scheduleResearchVisuals();
     }
 
 
@@ -11321,6 +11756,7 @@ const TEACHING = [
       document.body.classList.toggle("show-side-progress", shouldShow);
       sideProgress.setAttribute("aria-hidden", String(!shouldShow));
       updateVideoGuideOverlays();
+      scheduleResearchVisuals();
     }
 
     function updateStickySearchDensity() {
@@ -12044,10 +12480,14 @@ const TEACHING = [
     }
 
     function updateDynamicBindings() {
+      document.querySelectorAll("main details").forEach(details => {
+        details.addEventListener("toggle", scheduleResearchVisuals);
+      });
       document.querySelectorAll(".development-card").forEach(card => {
         card.addEventListener("toggle", () => {
           if (!card.open) card.querySelector("video")?.pause();
           requestAnimationFrame(updateVideoGuideOverlays);
+          scheduleResearchVisuals();
         });
       });
       requestAnimationFrame(updateVideoGuideOverlays);
