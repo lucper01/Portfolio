@@ -8634,6 +8634,112 @@
       object-fit: cover;
     }
 
+    .research-figure { cursor: zoom-in; }
+    button.research-figure-media {
+      position: relative;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      cursor: zoom-in;
+      color: #0b2f23;
+      font: inherit;
+    }
+
+    .research-zoom-mark {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(248, 252, 248, 0.96);
+      color: #0b2f23;
+      box-shadow: 0 2px 6px rgba(11, 47, 35, 0.24);
+      pointer-events: none;
+    }
+    .research-zoom-mark svg { width: 17px; height: 17px; }
+    .research-figure:hover .research-zoom-mark,
+    .research-figure-media:focus-visible .research-zoom-mark { background: #dceee3; }
+    .research-figure-media:focus-visible,
+    .research-lightbox-close:focus-visible { outline: 3px solid var(--green-main); outline-offset: 3px; }
+
+    /* Native modal: the viewport stays fully available, including on mobile. */
+    html:has(.research-lightbox[open]) { overflow: hidden; }
+    .research-lightbox {
+      width: min(94vw, 1440px);
+      max-width: calc(100vw - 20px);
+      max-height: calc(100vh - 24px);
+      max-height: calc(100dvh - 24px);
+      padding: 0;
+      margin: auto;
+      border: 1px solid var(--green-main);
+      border-radius: 22px;
+      background: var(--white);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .research-lightbox::backdrop { background: rgba(3, 14, 10, 0.82); }
+    .research-lightbox-content {
+      padding: clamp(12px, 2vw, 24px);
+      display: grid;
+      gap: 12px;
+      align-items: start;
+    }
+    .research-lightbox-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .research-lightbox-heading h2 {
+      margin: 0;
+      font-family: inherit;
+      font-size: clamp(1.05rem, 2vw, 1.45rem);
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .research-lightbox-close {
+      flex-shrink: 0;
+      min-height: 40px;
+      padding: 6px 14px;
+      border: 1px solid var(--green-main);
+      border-radius: 999px;
+      background: var(--green-pale);
+      color: var(--text);
+      font: 600 0.82rem/1.3 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .research-lightbox-image-wrap {
+      background: var(--green-pale);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .research-lightbox-image-wrap[data-kind="device"] { background: #dceee3; }
+    .research-lightbox-image-wrap[data-kind="signal"] { background: #f5faf5; }
+    .research-lightbox-image {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(100vh - 170px);
+      max-height: calc(100dvh - 170px);
+      object-fit: contain;
+    }
+    .research-lightbox-caption { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .research-lightbox-credit { margin: 0; font-size: 0.8rem; color: var(--muted); }
+    .research-lightbox-credit:empty { display: none; }
+    .research-lightbox-credit a { text-decoration: underline; }
+    @media (max-width: 520px) {
+      .research-lightbox { border-radius: 14px; }
+      .research-zoom-mark { width: 25px; height: 25px; right: 3px; bottom: 3px; }
+    }
+
     .research-figure--device .research-figure-media img {
       object-fit: contain;
       padding: 5px;
@@ -8730,6 +8836,28 @@
     .research-inline-strip .research-figure-copy strong { font-size: 0.82rem; }
     .research-inline-strip .research-figure-note,
     .research-inline-strip .research-figure-credit { font-size: 0.72rem; }
+
+    /* Shorter desktop viewports have less room above/below the fixed side menu.
+       Compact the right-hand cards so every image remains reachable. */
+    @media (min-width: 1480px) and (max-height: 980px) {
+      .research-visual-rail[data-side="right"] .research-figure {
+        display: grid;
+        grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+        align-items: center;
+        gap: 5px;
+        padding: 6px;
+      }
+      .research-visual-rail[data-side="right"] .research-figure figcaption {
+        display: block;
+        padding: 2px 0;
+      }
+      .research-visual-rail[data-side="right"] .research-figure figcaption > svg { display: none; }
+      .research-visual-rail[data-side="right"] .research-figure-copy strong { font-size: 0.72rem; }
+      .research-visual-rail[data-side="right"] .research-figure-credit,
+      .research-visual-rail[data-side="right"] .research-figure-note { font-size: 0.62rem; }
+      .research-visual-rail[data-side="right"] .research-figure-media { aspect-ratio: 1 / 1; }
+      .research-visual-rail[data-side="right"] .research-zoom-mark { width: 23px; height: 23px; bottom: 3px; right: 3px; }
+    }
 
     @media (max-width: 1479px), (max-height: 759px) {
       .research-visual-rail { display: none !important; }
@@ -10123,9 +10251,9 @@ const TEACHING = [
 
     // Stagger the real photographs and signals along the page; no paired carousel.
     const RESEARCH_PLACEMENTS = [
-      { key: "cabin", anchor: "top", side: "left", fraction: 0.15, width: 204, offset: 0.42 },
-      { key: "sniff", anchor: "top", side: "right", fraction: 0.61, width: 210, offset: 0.60 },
-      { key: "spir", anchor: "about", side: "right", fraction: 0.04, width: 182, offset: 0.42 },
+      { key: "cabin", anchor: "about", side: "left", fraction: 0.18, width: 204, offset: 0.42 },
+      { key: "sniff", anchor: "team", side: "right", fraction: 0.04, width: 210, offset: 0.60 },
+      { key: "spir", anchor: "side", side: "right", fraction: 0.13, width: 182, offset: 0.42 },
       { icon: "eeg", anchor: "team", side: "left", fraction: 0.40, width: 40, offset: 0.60 },
       { key: "resp", anchor: "thesis", side: "left", fraction: 0.045, width: 205, offset: 0.58 },
       { key: "bio", anchor: "thesis", side: "right", fraction: 0.61, width: 210, offset: 0.34 },
@@ -10955,8 +11083,62 @@ const TEACHING = [
           : escapeHtml(copy.credit)) + '</small>'
         : "";
       return '<figure class="research-figure ' + classes + '" data-research-visual="' + escapeHtml(key) + '">' +
-        '<div class="research-figure-media"><img src="assets/research-visuals/' + escapeHtml(visual.file) + '" alt="' + escapeHtml(copy.alt) + '" loading="lazy" decoding="async"></div>' +
+        '<button type="button" class="research-figure-media" data-research-open="' + escapeHtml(key) + '" aria-haspopup="dialog" aria-label="' + escapeHtml((currentLanguage === "fr" ? "Agrandir : " : "Enlarge: ") + copy.title) + '">' +
+        '<img src="assets/research-visuals/' + escapeHtml(visual.file) + '" alt="' + escapeHtml(copy.alt) + '" loading="lazy" decoding="async">' +
+        '<span class="research-zoom-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M7.5 10.5h6M10.5 7.5v6"/></svg></span></button>' +
         '<figcaption>' + researchIcon(visual.icon) + '<span class="research-figure-copy"><strong>' + escapeHtml(copy.title) + '</strong><small class="research-figure-note">' + escapeHtml(copy.note) + '</small>' + credit + '</span></figcaption></figure>';
+    }
+
+    function researchLightbox() {
+      const closeLabel = currentLanguage === "fr" ? "Fermer" : "Close";
+      return '<dialog class="research-lightbox" aria-labelledby="research-lightbox-title">' +
+        '<div class="research-lightbox-content"><div class="research-lightbox-heading">' +
+        '<h2 id="research-lightbox-title"></h2><button class="research-lightbox-close" type="button" data-research-close autofocus>' + escapeHtml(closeLabel) + ' ×</button></div>' +
+        '<div class="research-lightbox-image-wrap"><img class="research-lightbox-image" alt=""></div>' +
+        '<p class="research-lightbox-caption"></p><p class="research-lightbox-credit"></p></div></dialog>';
+    }
+
+    function openResearchLightbox(key, opener) {
+      const visual = RESEARCH_VISUALS[key];
+      const dialog = document.querySelector(".research-lightbox");
+      if (!visual || !dialog || dialog.open) return;
+      const copy = visual[currentLanguage];
+      const image = dialog.querySelector(".research-lightbox-image");
+      const thumbnail = "assets/research-visuals/" + visual.file;
+      dialog.querySelector("#research-lightbox-title").textContent = copy.title;
+      dialog.querySelector(".research-lightbox-caption").textContent = copy.note;
+      const credit = dialog.querySelector(".research-lightbox-credit");
+      credit.replaceChildren();
+      if (copy.credit && visual.source) {
+        const link = document.createElement("a");
+        link.href = visual.source;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = copy.credit;
+        credit.append(link);
+      } else {
+        credit.textContent = copy.credit || "";
+      }
+      dialog.querySelector(".research-lightbox-image-wrap").dataset.kind = visual.kind.split(" ")[0];
+      image.alt = copy.alt;
+      image.onerror = () => { image.onerror = null; image.src = thumbnail; };
+      // The larger files are requested only when the corresponding card opens.
+      image.src = thumbnail.replace(/\.webp$/, "-detail.webp");
+      const scrollPosition = { top: window.scrollY, left: window.scrollX, behavior: "instant" };
+      opener?.focus({ preventScroll: true });
+      dialog.showModal();
+      dialog.addEventListener("close", () => {
+        // Native dialog focus restoration may scroll an absolutely positioned card in some browsers.
+        window.scrollTo(scrollPosition);
+        requestAnimationFrame(() => {
+          window.scrollTo(scrollPosition);
+          updateSideProgressVisibility();
+          updateResearchVisuals();
+          if (opener?.isConnected && getComputedStyle(opener).visibility === "visible") {
+            opener.focus({ preventScroll: true });
+          }
+        });
+      }, { once: true });
     }
 
     function researchInlineStrip(key, side) {
@@ -10976,7 +11158,7 @@ const TEACHING = [
       const label = currentLanguage === "fr" ? "Illustrations des activités de recherche" : "Research activity illustrations";
       return '<div class="research-visual-layer" aria-label="' + escapeHtml(label) + '">' +
         RESEARCH_PLACEMENTS.map((placement, index) =>
-          '<aside class="research-visual-rail' + (placement.icon ? ' research-visual-mark' : '') + '" data-placement="' + index + '"' + (placement.icon ? ' aria-hidden="true"' : '') + ' hidden>' +
+          '<aside class="research-visual-rail' + (placement.icon ? ' research-visual-mark' : '') + '" data-placement="' + index + '" data-side="' + placement.side + '"' + (placement.icon ? ' aria-hidden="true"' : '') + ' hidden>' +
           (placement.key ? researchFigure(placement.key) : researchIcon(placement.icon)) + '</aside>'
         ).join("") + '</div>';
     }
@@ -11004,9 +11186,7 @@ const TEACHING = [
       const covered = (a,b) => a.right > b.left - 10 && a.left < b.right + 10 && a.bottom > b.top - 10 && a.top < b.bottom + 10;
       rails.forEach(rail => {
         const placement = RESEARCH_PLACEMENTS[Number(rail.dataset.placement)];
-        const anchor = placement.anchor === "top"
-          ? document.querySelector(".hero")
-          : document.getElementById(sectionId(placement.anchor));
+        const anchor = document.getElementById(sectionId(placement.anchor));
         if (!anchor) { hide(rail); return; }
         const frame = anchor.getBoundingClientRect();
         const gap = placement.side === "left" ? frame.left : width - frame.right;
@@ -11109,7 +11289,7 @@ const TEACHING = [
             <p class="lead about-lead">${formatAboutText(data.aboutText)}</p>
           </section>
 
-          ${researchInlineStrip("sniff", "right")}
+          ${researchInlineStrip("cabin", "left")}
 
           <section id="${sectionId("team")}" class="reveal" data-section="team">
             ${sectionHeader("02", data.teamTitle)}
@@ -11123,7 +11303,7 @@ const TEACHING = [
             </article>
           </section>
 
-          ${researchInlineStrip("cabin", "left")}
+          ${researchInlineStrip("sniff", "right")}
 
           <section id="${sectionId("thesis")}" class="reveal" data-section="thesis">
             ${sectionHeader("03", data.thesisTitle)}
@@ -11550,6 +11730,7 @@ const TEACHING = [
           </div>
         </footer>
         ${researchVisualLayer()}
+        ${researchLightbox()}
       `;
 
       updateDynamicBindings();
@@ -12480,6 +12661,17 @@ const TEACHING = [
     }
 
     function updateDynamicBindings() {
+      document.querySelectorAll(".research-figure").forEach(figure => {
+        figure.addEventListener("click", event => {
+          if (event.target.closest("a")) return; // Manufacturer credit remains a normal link.
+          openResearchLightbox(figure.dataset.researchVisual, figure.querySelector("[data-research-open]"));
+        });
+      });
+      const researchDialog = document.querySelector(".research-lightbox");
+      researchDialog?.querySelector("[data-research-close]")?.addEventListener("click", () => researchDialog.close());
+      researchDialog?.addEventListener("click", event => {
+        if (event.target === researchDialog) researchDialog.close();
+      });
       document.querySelectorAll("main details").forEach(details => {
         details.addEventListener("toggle", scheduleResearchVisuals);
       });
