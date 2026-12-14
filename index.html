@@ -6340,7 +6340,7 @@
         transform: translateY(-50%) translateX(0) !important;
       }
 
-      body.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) button,
+      body.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) button,
       body.recruitment-mode .recruitment-mode-dock button {
         writing-mode: horizontal-tb !important;
         transform: none !important;
@@ -6352,14 +6352,14 @@
         text-transform: none !important;
       }
 
-      body.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) button::before,
+      body.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) button::before,
       body.recruitment-mode .recruitment-mode-dock button::before {
         margin: 0 !important;
       }
 
-      body.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) button:hover,
-      body.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) button:focus,
-      body.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) button.active {
+      body.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) button:hover,
+      body.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) button:focus,
+      body.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) button.active {
         transform: translateX(2px) !important;
       }
 
@@ -6829,7 +6829,7 @@
         display: none;
       }
 
-      body.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) button,
+      body.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) button,
       body.recruitment-mode .recruitment-mode-dock button {
         writing-mode: horizontal-tb !important;
         transform: none !important;
@@ -6850,7 +6850,7 @@
         border-color: rgba(31, 111, 80, 0.18) !important;
       }
 
-      body.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) .recruitment-dock-title,
+      body.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) .recruitment-dock-title,
       body.recruitment-mode .recruitment-dock-title {
         font-size: 0.82rem;
         line-height: 1.12;
@@ -6859,7 +6859,7 @@
         color: var(--green-dark);
       }
 
-      body.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) .recruitment-dock-hint,
+      body.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) .recruitment-dock-hint,
       body.recruitment-mode .recruitment-dock-hint {
         display: block;
         font-size: 0.72rem;
@@ -7208,7 +7208,7 @@
     }
 
     @media (min-width: 1181px) {
-      body.dark-mode.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) button,
+      body.dark-mode.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) button,
       body.dark-mode.recruitment-mode .recruitment-mode-dock button {
         background:
           radial-gradient(circle at top right, rgba(119, 184, 146, 0.20), transparent 42%),
@@ -7220,14 +7220,14 @@
           inset 0 1px 0 rgba(220, 238, 227, 0.08) !important;
       }
 
-      body.dark-mode.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) .recruitment-dock-title,
-      body.dark-mode.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) .recruitment-dock-hint,
+      body.dark-mode.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) .recruitment-dock-title,
+      body.dark-mode.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) .recruitment-dock-hint,
       body.dark-mode.recruitment-mode .recruitment-dock-title,
       body.dark-mode.recruitment-mode .recruitment-dock-hint {
         color: #dceee3 !important;
       }
 
-      body.dark-mode.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) .recruitment-dock-hint,
+      body.dark-mode.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) .recruitment-dock-hint,
       body.dark-mode.recruitment-mode .recruitment-dock-hint {
         opacity: 0.86 !important;
       }
@@ -7720,14 +7720,14 @@
         margin-bottom: 8px;
       }
 
-      body.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) .recruitment-dock-icon,
+      body.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) .recruitment-dock-icon,
       body.recruitment-mode .recruitment-mode-dock .recruitment-dock-icon {
         margin-bottom: 0;
         width: 30px;
         height: 30px;
       }
 
-      body.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) button,
+      body.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) button,
       body.recruitment-mode .recruitment-mode-dock button {
         grid-template-columns: auto minmax(0, 1fr) !important;
       }
@@ -7895,7 +7895,7 @@
         margin-bottom: 8px !important;
       }
 
-      body.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) button,
+      body.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) button,
       body.recruitment-mode .recruitment-mode-dock button {
         display: grid !important;
         grid-template-columns: auto minmax(0, 1fr) !important;
@@ -7907,7 +7907,7 @@
         padding: 13px 15px !important;
       }
 
-      body.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) .recruitment-dock-icon,
+      body.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) .recruitment-dock-icon,
       body.recruitment-mode .recruitment-mode-dock .recruitment-dock-icon {
         margin-bottom: 0 !important;
       }
@@ -8233,12 +8233,12 @@
 
     @media (min-width: 1181px) {
       body:not(.show-side-progress):not(.recruitment-mode) .recruitment-mode-dock .recruitment-dock-icon,
-      body.show-side-progress:not(.recruitment-mode) .recruitment-mode-dock.is-avoidance-vertical .recruitment-dock-icon {
+      body.show-side-progress:not(.recruitment-mode) .recruitment-mode-dock.is-vertical-dock .recruitment-dock-icon {
         transform: rotate(90deg) !important;
         transform-origin: center;
       }
 
-      body.show-side-progress .recruitment-mode-dock:not(.is-avoidance-vertical) .recruitment-dock-icon,
+      body.show-side-progress .recruitment-mode-dock:not(.is-vertical-dock) .recruitment-dock-icon,
       body.recruitment-mode .recruitment-mode-dock .recruitment-dock-icon {
         transform: none !important;
       }
@@ -8580,26 +8580,6 @@
       pointer-events: auto;
     }
 
-    .research-visual-rail.research-visual-mark {
-      pointer-events: none;
-      color: var(--green-main);
-    }
-
-    .research-visual-mark .research-figure-icon {
-      display: block;
-      width: 100%;
-      height: auto;
-      opacity: 0.48;
-      padding: 5px;
-      border: 1px solid currentColor;
-      border-radius: 50%;
-      background: rgba(243, 250, 245, 0.22);
-    }
-
-    body.dark-mode .research-visual-mark .research-figure-icon {
-      background: rgba(11, 47, 35, 0.22);
-    }
-
     .research-visual-rail[hidden], .research-inline-strip[hidden] { display: none !important; }
 
     .research-figure {
@@ -8905,13 +8885,12 @@
       .side-progress.is-expanded a { padding: 7px 8px; }
     }
 
-    /* After the hero, reuse the existing slim vertical recruitment button
-       whenever its horizontal footprint would collide with an illustration. */
+    /* After the hero, keep the same vertical orientation in a slim format. */
     @media (min-width: 1181px) {
-      body.show-side-progress:not(.recruitment-mode) .recruitment-mode-dock.is-avoidance-vertical {
+      body.show-side-progress:not(.recruitment-mode) .recruitment-mode-dock.is-vertical-dock {
         left: 6px !important;
       }
-      body.show-side-progress:not(.recruitment-mode) .recruitment-mode-dock.is-avoidance-vertical button {
+      body.show-side-progress:not(.recruitment-mode) .recruitment-mode-dock.is-vertical-dock button {
         width: 42px !important;
         min-width: 42px !important;
         padding-inline: 8px !important;
@@ -8997,6 +8976,88 @@
         padding: 8px 10px 12px;
       }
     }
+    /* Discreet search trigger; the full existing search is available on demand. */
+    .portfolio-search {
+      height: 44px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .portfolio-search:not(.is-open) { width: 44px; }
+    .portfolio-search [hidden] { display: none !important; }
+    .search-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      border: 1px solid rgba(31, 111, 80, 0.20);
+      border-radius: 50%;
+      background: rgba(255,255,255,0.94);
+      color: var(--green-dark);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+    }
+    .search-toggle svg, .search-close svg { width: 20px; height: 20px; display: block; }
+    .search-toggle:hover { background: var(--green-soft); }
+    body.dark-mode .search-toggle {
+      background: rgba(7,19,15,0.94);
+      color: var(--text);
+      border-color: rgba(220,238,227,0.18);
+    }
+    body.a11y-high-contrast .search-toggle {
+      background: #fff;
+      border-color: currentColor;
+      color: #000;
+      box-shadow: none;
+    }
+    body.dark-mode.a11y-high-contrast .search-toggle {
+      background: #000;
+      color: #fff;
+    }
+    .search-toggle:focus-visible, .search-close:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+    .portfolio-search .search-card {
+      position: absolute;
+      inset: 0 0 auto;
+      grid-template-columns: minmax(0, 1fr) repeat(5, auto);
+    }
+    .search-card .search-close {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6px;
+    }
+    @media (max-width: 760px) {
+      body.show-side-progress .portfolio-search:not(.is-open) .search-toggle {
+        position: fixed;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      body.show-side-progress .portfolio-search.is-open .search-card {
+        position: fixed;
+        top: 8px;
+        left: 14px;
+        right: 14px;
+        width: auto;
+      }
+      .portfolio-search .search-card {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .search-card input { grid-column: 1 / -1; min-width: 0; }
+      .search-card .search-nav-button, .search-card [data-search-clear] {
+        display: block;
+        min-width: 0;
+        padding-inline: 5px;
+      }
+      .search-card .search-close { padding: 6px; }
+    }
+
   </style>
 </head>
 
@@ -9082,7 +9143,7 @@
     </div>
   </section>
 
-  <div class="recruitment-mode-dock" data-recruitment-dock aria-label="Accès rapide aux études">
+  <div class="recruitment-mode-dock is-vertical-dock" data-recruitment-dock aria-label="Accès rapide aux études">
     <button type="button" data-recruitment-mode-toggle aria-pressed="false" data-i18n="recruitmentMode">Recrutement</button>
   </div>
 
@@ -10379,18 +10440,15 @@ const TEACHING = [
       }
     };
 
-    // Stagger the real photographs and signals along the page; no paired carousel.
+    // Place real research illustrations at consistent distances from the
+    // main frame, with alternating, deliberately spaced vertical anchors.
     const RESEARCH_PLACEMENTS = [
-      { key: "cabin", anchor: "about", side: "left", fraction: 0.18, width: 204, offset: 0.42 },
-      { key: "sniff", anchor: "team", side: "right", fraction: 0.04, width: 210, offset: 0.60 },
-      { key: "spir", anchor: "side", side: "right", fraction: 0.13, width: 182, offset: 0.42 },
-      { icon: "eeg", anchor: "team", side: "left", fraction: 0.40, width: 40, offset: 0.60 },
-      { key: "resp", anchor: "thesis", side: "left", fraction: 0.045, width: 205, offset: 0.58 },
-      { key: "bio", anchor: "thesis", side: "right", fraction: 0.61, width: 210, offset: 0.34 },
-      { icon: "breath", anchor: "side", side: "left", fraction: 0.42, width: 44, offset: 0.36 },
-      { icon: "wave", anchor: "training", side: "right", fraction: 0.38, width: 44, offset: 0.64 },
-      { key: "outreach", anchor: "publications", side: "left", fraction: 0.04, width: 208, offset: 0.46 },
-      { icon: "pulse", anchor: "developments", side: "right", fraction: 0.24, width: 38, offset: 0.45 }
+      { key: "cabin", anchor: "about", side: "left", fraction: 0.35 },
+      { key: "sniff", anchor: "team", side: "right", fraction: 0.54 },
+      { key: "resp", anchor: "thesis", side: "left", fraction: 0.16 },
+      { key: "bio", anchor: "thesis", side: "right", fraction: 0.67 },
+      { key: "spir", anchor: "side", side: "right", fraction: 0.50 },
+      { key: "outreach", anchor: "publications", side: "left", fraction: 0.38 }
     ];
 
     let researchVisualFrame = 0;
@@ -11288,70 +11346,14 @@ const TEACHING = [
       const label = currentLanguage === "fr" ? "Illustrations des activités de recherche" : "Research activity illustrations";
       return '<div class="research-visual-layer" aria-label="' + escapeHtml(label) + '">' +
         RESEARCH_PLACEMENTS.map((placement, index) =>
-          '<aside class="research-visual-rail' + (placement.icon ? ' research-visual-mark' : '') + '" data-placement="' + index + '" data-side="' + placement.side + '"' + (placement.icon ? ' aria-hidden="true"' : '') + ' hidden>' +
-          (placement.key ? researchFigure(placement.key) : researchIcon(placement.icon)) + '</aside>'
+          '<aside class="research-visual-rail" data-placement="' + index + '" data-side="' + placement.side + '" hidden>' +
+          researchFigure(placement.key) + '</aside>'
         ).join("") + '</div>';
-    }
-
-    let recruitmentDockFootprint = null;
-
-    function updateRecruitmentDockOrientation() {
-      const dock = document.querySelector("[data-recruitment-dock]");
-      const button = dock?.querySelector("button");
-      if (!dock || !button) return;
-      const compactClass = "is-avoidance-vertical";
-      const inBody = document.body.classList.contains("show-side-progress")
-        && !document.body.classList.contains("recruitment-mode") && window.innerWidth >= 1181;
-      if (!inBody) {
-        dock.classList.remove(compactClass);
-        recruitmentDockFootprint = null;
-        return;
-      }
-
-      // Measure the real horizontal form independently of the current
-      // orientation. Testing the compact form itself would cause flickering.
-      const fontSize = getComputedStyle(document.documentElement).fontSize;
-      const signature = [window.innerWidth, window.innerHeight, fontSize, button.textContent,
-        document.body.classList.contains("a11y-high-contrast")].join("|");
-      if (!recruitmentDockFootprint || recruitmentDockFootprint.signature !== signature) {
-        const probe = dock.cloneNode(true);
-        probe.classList.remove(compactClass, "video-guide-obscured");
-        probe.setAttribute("aria-hidden", "true");
-        probe.inert = true;
-        probe.style.setProperty("visibility", "hidden", "important");
-        probe.style.setProperty("opacity", "0", "important");
-        probe.style.setProperty("pointer-events", "none", "important");
-        document.body.appendChild(probe);
-        const box = probe.getBoundingClientRect();
-        recruitmentDockFootprint = { signature, left: box.left, right: box.right, top: box.top, bottom: box.bottom };
-        probe.remove();
-      }
-      const horizontal = recruitmentDockFootprint;
-      const wasCompact = dock.classList.contains(compactClass);
-      // A slightly larger exit margin gives stable transitions at the edge,
-      // including when the user scrolls slowly or reverses direction.
-      const margin = wasCompact ? 22 : 10;
-      const obstacles = document.querySelectorAll(
-        ".research-visual-rail.is-positioned:not([hidden]):not(.research-visual-mark), .research-inline-strip"
-      );
-      const overlaps = [...obstacles].some(element => {
-        const rect = element.getBoundingClientRect();
-        if (!rect.width || !rect.height || rect.bottom < 0 || rect.top > window.innerHeight) return false;
-        const style = getComputedStyle(element);
-        return style.visibility === "visible" && style.display !== "none"
-          && rect.left < horizontal.right + margin && rect.right > horizontal.left - margin
-          && rect.top < horizontal.bottom + margin && rect.bottom > horizontal.top - margin;
-      });
-      if (overlaps !== wasCompact) {
-        dock.classList.toggle(compactClass, overlaps);
-        // Keep the existing video-overlay policy accurate after the rotation.
-        updateVideoGuideOverlays();
-      }
     }
 
     function updateResearchVisuals() {
       const layer = document.querySelector(".research-visual-layer");
-      if (!layer) { updateRecruitmentDockOrientation(); return; }
+      if (!layer) return;
       const rails = [...layer.querySelectorAll(".research-visual-rail")];
       const width = window.innerWidth;
       const hide = rail => { rail.hidden = true; rail.classList.remove("is-positioned"); };
@@ -11360,8 +11362,11 @@ const TEACHING = [
       const menuEdge = width > 1180 ? (parseFloat(rootStyle.getPropertyValue("--side-nav-edge")) || 12) : 0;
       const gap = 14;
       const laneFor = (placement, frame) => {
-        const start = placement.side === "left" ? gap : frame.right + gap;
-        const end = placement.side === "left" ? frame.left - gap : width - menuWidth - menuEdge - gap;
+        // The fixed vertical participant button occupies x = 6..48
+        // below the hero. Reserve that space rather than covering photos.
+        const start = placement.side === "left" ? (width > 1180 ? 54 : gap) : frame.right + gap;
+        const leftGap = frame.left >= 54 + 154 + gap ? gap : 5;
+        const end = placement.side === "left" ? frame.left - leftGap : width - menuWidth - menuEdge - gap;
         return { start, end, width: Math.max(0, end - start) };
       };
       const placements = rails.map(rail => {
@@ -11377,7 +11382,6 @@ const TEACHING = [
       layer.classList.toggle("is-compact", commonWidth < 180);
       if (document.body.classList.contains("recruitment-mode")) {
         rails.forEach(hide);
-        updateRecruitmentDockOrientation();
         return;
       }
 
@@ -11395,7 +11399,6 @@ const TEACHING = [
         rails.forEach(hide);
         const figures = [...document.querySelectorAll(".research-inline-strip.is-right .research-figure")];
         if (figures.length) equaliseRightCards(figures, document.body, "inline:" + Math.round(figures[0].getBoundingClientRect().width) + ":" + a11y);
-        updateRecruitmentDockOrientation();
         return;
       }
       // Batch width writes before measuring the three right-hand cards.
@@ -11413,13 +11416,12 @@ const TEACHING = [
         const frame = anchor.getBoundingClientRect();
         const lane = laneFor(placement, frame);
         if (frame.width <= 0) { hide(rail); return; }
-        const cardWidth = placement.key ? commonWidth : Math.min(placement.width, Math.floor(lane.width));
-        if (cardWidth < (placement.key ? 154 : 32)) { hide(rail); return; }
+        const cardWidth = commonWidth;
+        if (cardWidth < 154) { hide(rail); return; }
         rail.style.width = cardWidth + "px";
         rail.hidden = false;
         const cardHeight = rail.offsetHeight;
-        const freeX = Math.max(0, lane.width - cardWidth);
-        const x = lane.start + freeX * placement.offset;
+        const x = placement.side === "left" ? lane.end - cardWidth : lane.start;
         const y = frame.top + Math.max(0, frame.height - cardHeight) * placement.fraction;
         rail.style.left = Math.round(x - origin.left) + "px";
         rail.style.top = Math.round(y - origin.top) + "px";
@@ -11427,7 +11429,6 @@ const TEACHING = [
         // Never hide a card merely because a foreground control or a video
         // is on screen. The existing z-index hierarchy clips only overlaps.
       });
-      updateRecruitmentDockOrientation();
     }
 
     function render(data) {
@@ -11497,13 +11498,19 @@ const TEACHING = [
         </aside>
 
         <div class="portfolio-search" data-search-panel>
-          <div class="search-card">
+          <button type="button" class="search-toggle" data-search-toggle aria-expanded="false" aria-controls="portfolio-search-content" aria-label="${escapeHtml(data.searchAction)}" title="${escapeHtml(data.searchAction)}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          </button>
+          <div class="search-card" id="portfolio-search-content" hidden>
             <input type="search" data-site-search placeholder="${escapeHtml(data.searchPlaceholder)}" aria-label="${escapeHtml(data.searchPlaceholder)}" />
             <button type="button" data-search-submit aria-label="${escapeHtml(data.searchAction)}" title="${escapeHtml(data.searchAction)}">🔎</button>
             <button type="button" class="search-nav-button" data-search-prev aria-label="${escapeHtml(data.searchPrev)}" title="${escapeHtml(data.searchPrev)}" disabled>↑</button>
             <button type="button" class="search-nav-button" data-search-next aria-label="${escapeHtml(data.searchNext)}" title="${escapeHtml(data.searchNext)}" disabled>↓</button>
             <button type="button" data-search-clear>${escapeHtml(data.searchClear)}</button>
-            <div class="search-result" data-search-result hidden></div>
+            <button type="button" class="search-close" data-search-close aria-label="${currentLanguage === "fr" ? "Fermer la recherche" : "Close search"}" title="${currentLanguage === "fr" ? "Fermer la recherche" : "Close search"}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+            <div class="search-result" data-search-result aria-live="polite" hidden></div>
           </div>
         </div>
 
@@ -12137,7 +12144,9 @@ const TEACHING = [
         .filter(rect => rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight);
 
       document.querySelectorAll(".side-progress, .recruitment-mode-dock, .portfolio-search, .top-controls, .back-to-top").forEach(control => {
-        const rect = control.getBoundingClientRect();
+        const footprint = control.matches(".portfolio-search")
+          ? control.querySelector(control.classList.contains("is-open") ? ".search-card" : ".search-toggle") : control;
+        const rect = (footprint || control).getBoundingClientRect();
         const overlaps = rect.width > 0 && rect.height > 0 && videos.some(video =>
           rect.right > video.left && rect.left < video.right &&
           rect.bottom > Math.max(0, video.top) && rect.top < Math.min(window.innerHeight, video.bottom)
@@ -12375,6 +12384,25 @@ const TEACHING = [
       });
 
       return occurrenceCount;
+    }
+
+    function setSearchExpanded(open) {
+      const panel = document.querySelector("[data-search-panel]");
+      const toggle = panel?.querySelector("[data-search-toggle]");
+      const card = panel?.querySelector(".search-card");
+      if (!panel || !toggle || !card) return;
+      panel.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.hidden = open;
+      card.hidden = !open;
+      if (open) panel.querySelector("[data-site-search]")?.focus({ preventScroll: true });
+      else {
+        // Do not leave an invisible search filter active when closing.
+        clearSiteSearch();
+        toggle.focus({ preventScroll: true });
+        scheduleResearchVisuals();
+      }
+      updateVideoGuideOverlays();
     }
 
     function runSiteSearchFromInput() {
@@ -12975,6 +13003,16 @@ const TEACHING = [
             button.classList.remove("active");
           }, 1600);
         });
+      });
+
+      document.querySelector("[data-search-toggle]")?.addEventListener("click", () => setSearchExpanded(true));
+      document.querySelector("[data-search-close]")?.addEventListener("click", () => setSearchExpanded(false));
+      document.querySelector("[data-search-panel]")?.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && event.currentTarget.classList.contains("is-open")) {
+          event.preventDefault();
+          event.stopPropagation();
+          setSearchExpanded(false);
+        }
       });
 
       document.querySelector("[data-site-search]")?.addEventListener("keydown", (event) => {
