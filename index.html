@@ -8458,6 +8458,61 @@
         text-align: center;
       }
     }
+    /* Volets de contact et outils de développement. */
+    .contact-box-redesigned {
+      gap: 14px;
+    }
+
+    .contact-detail-summary {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      padding: 18px 20px;
+    }
+
+    .contact-detail-main {
+      flex-wrap: wrap;
+    }
+
+    .contact-detail-main strong {
+      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+      line-height: 1.25;
+    }
+
+    .contact-detail-summary .teaching-year-toggle {
+      grid-column: auto;
+      justify-self: end;
+    }
+
+    .contact-detail-content {
+      padding: 12px 16px 16px;
+    }
+
+    .development-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .development-card .project-body .project-resource-links {
+      margin-top: 14px;
+    }
+
+    @media (max-width: 620px) {
+      .contact-detail-summary {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        padding: 14px;
+      }
+
+      .contact-detail-summary .teaching-year-toggle {
+        grid-column: 1;
+        justify-self: start;
+      }
+
+      .contact-detail-content {
+        padding: 8px 10px 12px;
+      }
+    }
   </style>
 </head>
 
@@ -8595,7 +8650,7 @@
         filterMenuLabel: "Trier",
         recruitmentDockHint: "Participant ? Cliquez ici pour accéder aux études.",
         recruitmentDockActiveHint: "Revenir à la présentation complète.",
-        nav: ["À propos", "Équipe", "Thèse", "Projets en Collaboration", "Enseignement et Formations", "Publications et Communications", "Contact"],
+        nav: ["À propos", "Équipe", "Thèse", "Projets en Collaboration", "Enseignement et Formations", "Publications et Communications", "Développements", "Contact"],
         heroLabel: "Portfolio académique",
         heroTitle: "Luc Perroquin",
         heroSubtitle: "Doctorant en psychologie cognitive",
@@ -8744,6 +8799,11 @@
         youngResearchersForum2027Text: "Présentation d'un poster prévue dans le cadre du Forum des jeunes chercheurs 2027.",
         nuitChercheurs: "Nuit des Chercheurs 2026",
         nuitChercheursText: "Présentation de l'effet émotionnel des odeurs et de sa mesure par des indicateurs physiologiques.",
+        developmentsTitle: "Développements",
+        developmentsIntro: "Une sélection d'outils numériques que je développe pour la recherche, l'enseignement et les activités académiques.",
+        developmentsPending: "Les outils sélectionnés seront présentés ici.",
+        developmentOpen: "Accéder à l'outil",
+        developmentCode: "Voir le dépôt",
         contact: "Contact",
         copy: "Copier",
         copied: "Copié",
@@ -8799,7 +8859,7 @@
         filterMenuLabel: "Filter",
         recruitmentDockHint: "Participant? Click here to access the studies.",
         recruitmentDockActiveHint: "Return to the full presentation.",
-        nav: ["About", "Team", "Thesis", "Featured Projects", "Teaching and Training", "Publications and Communications", "Contact"],
+        nav: ["About", "Team", "Thesis", "Featured Projects", "Teaching and Training", "Publications and Communications", "Developments", "Contact"],
         heroLabel: "Academic portfolio",
         heroTitle: "Luc Perroquin",
         heroSubtitle: "PhD student in cognitive psychology",
@@ -8946,6 +9006,11 @@
         youngResearchersForum2027Text: "Planned poster presentation at the Young Researchers Forum 2027.",
         nuitChercheurs: "Researchers' Night 2026",
         nuitChercheursText: "Presentation of the emotional effect of odors and how it can be measured through physiological indicators.",
+        developmentsTitle: "Developments",
+        developmentsIntro: "A selection of digital tools I develop for research, teaching and academic practice.",
+        developmentsPending: "Selected tools will be presented here.",
+        developmentOpen: "Open the tool",
+        developmentCode: "View repository",
         contact: "Contact",
         copy: "Copy",
         copied: "Copied",
@@ -8962,6 +9027,10 @@
         version: "Version: July 2026 - Last updated: automatic"
       }
     };
+
+    const DEVELOPMENTS = [
+      /* Les outils sont renseignés après sélection. */
+    ];
 
     const PROJECTS = [
       {
@@ -9543,7 +9612,8 @@ const TEACHING = [
       { key: "side", number: "04" },
       { key: "training", number: "05" },
       { key: "publications", number: "06" },
-      { key: "contact", number: "07" }
+      { key: "developments", number: "07" },
+      { key: "contact", number: "08" }
     ];
 
     const accessibilityClasses = {
@@ -9629,6 +9699,7 @@ const TEACHING = [
         teaching: data.teachingTitle,
         publications: data.publications,
         communications: data.communications,
+        developments: data.developmentsTitle,
         contact: data.contact
       };
       return map[key];
@@ -9877,6 +9948,31 @@ const TEACHING = [
             ${recruitmentLinks(project, data)}
           </details>
         </article>
+      `;
+    }
+
+    function developmentCard(tool, data) {
+      const copy = tool[currentLanguage];
+      return `
+        <details class="project-card development-card">
+          <summary class="project-summary">
+            <span class="project-summary-text">
+              <strong>${escapeHtml(tool.name)}</strong>
+              <small>${escapeHtml(copy.category)}</small>
+            </span>
+            <span class="teaching-year-toggle">
+              <span class="closed-label">${escapeHtml(data.teachingExpandLabel)}</span>
+              <span class="open-label">${escapeHtml(data.teachingCollapseLabel)}</span>
+            </span>
+          </summary>
+          <div class="project-body">
+            <p>${escapeHtml(copy.description)}</p>
+            <div class="project-resource-links">
+              ${tool.url ? `<a class="project-link" href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.developmentOpen)}</a>` : ""}
+              ${tool.repository ? `<a class="project-link" href="${escapeHtml(tool.repository)}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.developmentCode)}</a>` : ""}
+            </div>
+          </div>
+        </details>
       `;
     }
 
@@ -10644,6 +10740,14 @@ const TEACHING = [
             </div>
           </section>
 
+          <section id="${sectionId("developments")}" class="reveal developments-section" data-section="developments">
+            ${sectionHeader("07", data.developmentsTitle)}
+            <p class="lead">${escapeHtml(data.developmentsIntro)}</p>
+            <div class="development-grid">
+              ${DEVELOPMENTS.length ? DEVELOPMENTS.map((tool) => developmentCard(tool, data)).join("") : `<p class="lead">${escapeHtml(data.developmentsPending)}</p>`}
+            </div>
+          </section>
+
           <section id="${sectionId("recruitment")}" class="reveal" data-section="recruitment">
             ${sectionHeader("01", data.recruitmentTitle)}
             <p class="lead recruitment-intro">${escapeHtml(data.recruitmentIntro)}</p>
@@ -10682,16 +10786,22 @@ const TEACHING = [
           
 
           <section id="${sectionId("contact")}" class="reveal" data-section="contact">
-            ${sectionHeader("07", data.contact)}
+            ${sectionHeader("08", data.contact)}
 
             <div class="contact-box contact-box-redesigned">
-              <div class="contact-subsection">
-                <div class="contact-subsection-heading">
-                  <span>${currentLanguage === "fr" ? "Adresses" : "Addresses"}</span>
-                  <h3>${currentLanguage === "fr" ? "Me contacter" : "Contact me"}</h3>
-                </div>
-
-                <div class="contact-grid">
+              <details class="teaching-year-block contact-detail-block">
+                <summary class="teaching-year-summary contact-detail-summary">
+                  <span class="teaching-year-main contact-detail-main">
+                    <span class="training-kicker">${currentLanguage === "fr" ? "Adresses" : "Addresses"}</span>
+                    <strong>${currentLanguage === "fr" ? "Me contacter" : "Contact me"}</strong>
+                  </span>
+                  <span class="teaching-year-toggle">
+                    <span class="closed-label">${escapeHtml(data.teachingExpandLabel)}</span>
+                    <span class="open-label">${escapeHtml(data.teachingCollapseLabel)}</span>
+                  </span>
+                </summary>
+                <div class="teaching-year-content contact-detail-content">
+                  <div class="contact-grid">
                   <p class="contact-item">
                     <a class="contact-icon" href="mailto:luc.perroquin@gmail.com" aria-label="${currentLanguage === "fr" ? "Contact professionnel" : "Professional contact"}">Pro</a>
                     <strong>${currentLanguage === "fr" ? "Contact professionnel :" : "Professional contact:"}</strong>
@@ -10712,16 +10822,23 @@ const TEACHING = [
                     <a href="mailto:eeg.adulte.csga@gmail.com">eeg.adulte.csga@gmail.com</a>
                     <button class="copy-email-button" type="button" data-copy-email="eeg.adulte.csga@gmail.com" data-default-label="${escapeHtml(data.copy)}" data-copied-label="${escapeHtml(data.copied)}">${escapeHtml(data.copy)}</button>
                   </p>
+                  </div>
                 </div>
-              </div>
+              </details>
 
-              <div class="contact-subsection">
-                <div class="contact-subsection-heading">
-                  <span>${currentLanguage === "fr" ? "Profils" : "Profiles"}</span>
-                  <h3>${currentLanguage === "fr" ? "Présence en ligne" : "Online presence"}</h3>
-                </div>
-
-                <div class="contact-grid professional-profile-grid">
+              <details class="teaching-year-block contact-detail-block">
+                <summary class="teaching-year-summary contact-detail-summary">
+                  <span class="teaching-year-main contact-detail-main">
+                    <span class="training-kicker">${currentLanguage === "fr" ? "Profils" : "Profiles"}</span>
+                    <strong>${currentLanguage === "fr" ? "Présence en ligne" : "Online presence"}</strong>
+                  </span>
+                  <span class="teaching-year-toggle">
+                    <span class="closed-label">${escapeHtml(data.teachingExpandLabel)}</span>
+                    <span class="open-label">${escapeHtml(data.teachingCollapseLabel)}</span>
+                  </span>
+                </summary>
+                <div class="teaching-year-content contact-detail-content">
+                  <div class="contact-grid professional-profile-grid">
                   <p class="contact-item">
                     <a class="contact-icon" href="https://www.linkedin.com/in/luc-perroquin-288b54328" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
                     <strong>LinkedIn${currentLanguage === "fr" ? " :" : ":"}</strong>
@@ -10742,8 +10859,9 @@ const TEACHING = [
                     <a href="https://orcid.org/0009-0007-9278-0612" target="_blank" rel="noopener noreferrer">0009-0007-9278-0612</a>
                     <button class="copy-email-button" type="button" data-copy-email="https://orcid.org/0009-0007-9278-0612" data-default-label="${escapeHtml(data.copy)}" data-copied-label="${escapeHtml(data.copied)}">${escapeHtml(data.copy)}</button>
                   </p>
+                  </div>
                 </div>
-              </div>
+              </details>
             </div>
           </section>
         </main>
@@ -11641,6 +11759,8 @@ const TEACHING = [
         enseignement: "teaching",
         publications: "publications",
         communications: "publications",
+        developments: "developments",
+        developpements: "developments",
         contact: "contact"
       };
 
@@ -11945,6 +12065,7 @@ const TEACHING = [
       training: "🎓",
       publications: "📚",
       recruitment: "📝",
+      developments: "💻",
       contact: "✉️"
     };
 
