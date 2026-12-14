@@ -11332,7 +11332,7 @@ const TEACHING = [
       // including when the user scrolls slowly or reverses direction.
       const margin = wasCompact ? 22 : 10;
       const obstacles = document.querySelectorAll(
-        ".research-visual-rail.is-positioned:not([hidden]), .research-inline-strip, .development-card[open] video"
+        ".research-visual-rail.is-positioned:not([hidden]):not(.research-visual-mark), .research-inline-strip"
       );
       const overlaps = [...obstacles].some(element => {
         const rect = element.getBoundingClientRect();
