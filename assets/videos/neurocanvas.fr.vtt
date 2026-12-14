@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.286
+NeuroCanvas (en développement) : exploration de signaux physiologiques. Données synthétiques uniquement.
+
+00:00:05.286 --> 00:00:14.562
+Signal Explorer : ajuster la fenêtre temporelle et parcourir les données EEG.
+
+00:00:14.562 --> 00:00:21.387
+Traitement non destructif : appliquer un filtre passe-bande 1–40 Hz sur les canaux EEG sélectionnés.
+
+00:00:21.387 --> 00:00:27.968
+Frequency Lab : calculer la densité spectrale de puissance par la méthode de Welch.
+
+00:00:27.968 --> 00:00:33.259
+Trigger & Epoch Studio : détecter les codes TTL dans le signal synthétique.
+
+00:00:33.259 --> 00:00:38.560
+Exporter les données traitées, la provenance et les paramètres pour documenter l’analyse.
+

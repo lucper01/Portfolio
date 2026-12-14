@@ -8525,6 +8525,11 @@
       background: #101010;
     }
 
+    .development-video .development-video-info {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
     .development-video .development-video-download {
       display: inline-block;
       margin-top: 8px;
@@ -8845,6 +8850,7 @@
         developmentCode: "Voir le dépôt",
         developmentGuide: "Cas d’usage",
         developmentVideo: "Guide vidéo",
+        developmentVideoInfo: "Démonstration sans narration, sous-titres explicatifs en français et en anglais.",
         developmentRestricted: "Accès réservé au laboratoire",
         developmentVideoDownload: "Télécharger la vidéo",
         contact: "Contact",
@@ -9056,6 +9062,7 @@
         developmentCode: "View repository",
         developmentGuide: "Use cases",
         developmentVideo: "Video guide",
+        developmentVideoInfo: "Screen recording without narration, with explanatory French and English captions.",
         developmentRestricted: "Restricted to laboratory members",
         developmentVideoDownload: "Download video",
         contact: "Contact",
@@ -9099,6 +9106,42 @@
             "Reflect on doctoral working conditions, recognise problematic experiences and explore support resources with ViolenThèse, ThèseScope, ThèseDialogue and ThèseDroits.",
             "Prepare analyses, communication materials and research dissemination."
           ]
+        },
+        "video": {
+          "fr": {
+            "src": "assets/videos/phd-commons.mp4",
+            "poster": "assets/videos/phd-commons.jpg",
+            "duration": "0:49",
+            "captions": [
+              {
+                "src": "assets/videos/phd-commons.fr.vtt",
+                "lang": "fr",
+                "label": "Français"
+              },
+              {
+                "src": "assets/videos/phd-commons.en.vtt",
+                "lang": "en",
+                "label": "English"
+              }
+            ]
+          },
+          "en": {
+            "src": "assets/videos/phd-commons.mp4",
+            "poster": "assets/videos/phd-commons.jpg",
+            "duration": "0:49",
+            "captions": [
+              {
+                "src": "assets/videos/phd-commons.fr.vtt",
+                "lang": "fr",
+                "label": "Français"
+              },
+              {
+                "src": "assets/videos/phd-commons.en.vtt",
+                "lang": "en",
+                "label": "English"
+              }
+            ]
+          }
         }
       },
       {
@@ -9122,6 +9165,42 @@
             "Apply filters, inspect the frequency spectrum and segment signals into epochs.",
             "Assess signal quality and export results."
           ]
+        },
+        "video": {
+          "fr": {
+            "src": "assets/videos/neurocanvas.mp4",
+            "poster": "assets/videos/neurocanvas.jpg",
+            "duration": "0:38",
+            "captions": [
+              {
+                "src": "assets/videos/neurocanvas.fr.vtt",
+                "lang": "fr",
+                "label": "Français"
+              },
+              {
+                "src": "assets/videos/neurocanvas.en.vtt",
+                "lang": "en",
+                "label": "English"
+              }
+            ]
+          },
+          "en": {
+            "src": "assets/videos/neurocanvas.mp4",
+            "poster": "assets/videos/neurocanvas.jpg",
+            "duration": "0:38",
+            "captions": [
+              {
+                "src": "assets/videos/neurocanvas.fr.vtt",
+                "lang": "fr",
+                "label": "Français"
+              },
+              {
+                "src": "assets/videos/neurocanvas.en.vtt",
+                "lang": "en",
+                "label": "English"
+              }
+            ]
+          }
         }
       },
       {
@@ -10089,7 +10168,8 @@ const TEACHING = [
               <ul>${copy.guide.map(step => `<li>${escapeHtml(step)}</li>`).join("")}</ul>
             </div>` : ""}
             ${video?.src ? `<div class="development-video">
-              <h4>${escapeHtml(data.developmentVideo)}</h4>
+              <h4>${escapeHtml(data.developmentVideo)}${video.duration ? ` · ${escapeHtml(video.duration)}` : ""}</h4>
+              <p class="development-video-info">${escapeHtml(data.developmentVideoInfo)}</p>
               <video controls playsinline preload="none" aria-label="${escapeHtml(tool.name + " : " + data.developmentVideo)}"${video.poster ? ` poster="${escapeHtml(video.poster)}"` : ""}>
                 <source src="${escapeHtml(video.src)}" type="video/mp4">
                 ${(video.captions || []).map(track => `<track kind="captions" src="${escapeHtml(track.src)}" srclang="${escapeHtml(track.lang)}" label="${escapeHtml(track.label)}"${track.lang === currentLanguage ? " default" : ""}>`).join("")}
