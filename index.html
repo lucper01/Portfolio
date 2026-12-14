@@ -9416,6 +9416,10 @@
       color: var(--cream) !important;
     }
 
+    html:is([data-color-palette="editor"], [data-color-palette="reader"]) body.dark-mode:not(.a11y-high-contrast) .portrait-button:not(.secondary) {
+      color: rgb(var(--tone-0b2f23)) !important;
+    }
+
     html:is([data-color-palette="editor"], [data-color-palette="reader"]) body.dark-mode:not(.a11y-high-contrast) .section-title h2::after {
       background: var(--palette-accent-dark);
     }
