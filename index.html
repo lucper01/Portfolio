@@ -8892,8 +8892,19 @@
         left: 18px !important;
       }
       body:not(.recruitment-mode) .recruitment-mode-dock.is-vertical-dock button {
+        /* Header's inner outline is at x = 32.5px (14 + 18 + .5).
+           Keep its centre aligned with the 29px-wide dock at x = 18px. */
+        width: 29px !important;
+        min-width: 29px !important;
+        max-width: 29px !important;
+        padding: 16px 1.5px !important;
         transform: rotate(180deg) !important;
         transition-property: opacity, background, box-shadow !important;
+      }
+      body:not(.recruitment-mode) .recruitment-mode-dock.is-vertical-dock .recruitment-dock-icon {
+        width: 24px !important;
+        height: 24px !important;
+        border-radius: 50% !important;
       }
     }
 
@@ -9054,6 +9065,79 @@
       .search-card .search-close { padding: 6px; }
     }
 
+    /* Refined return-to-top control, matching the search and personalization
+       controls without altering its size, location or scroll behaviour. */
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 1px solid currentColor;
+      transition: opacity 0.2s ease, transform 0.2s ease,
+        background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    body:not(.a11y-high-contrast) .back-to-top {
+      background: rgba(251, 255, 252, 0.94);
+      color: #15583f;
+      border-color: rgba(31, 111, 80, 0.24);
+      box-shadow: var(--shadow-soft) !important;
+      backdrop-filter: blur(8px);
+    }
+    body:not(.a11y-high-contrast) .back-to-top:hover {
+      background: #e3f0e7;
+      border-color: #1f6f50;
+      color: #0b2f23;
+    }
+    body.dark-mode:not(.a11y-high-contrast) .back-to-top {
+      background: rgba(13, 36, 27, 0.94);
+      color: #c8e7d2;
+      border-color: rgba(159, 211, 177, 0.32);
+    }
+    body.dark-mode:not(.a11y-high-contrast) .back-to-top:hover {
+      background: #244b37;
+      border-color: #9fd3b1;
+      color: #edf8f0;
+    }
+    .back-to-top:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+      border-radius: 50%;
+    }
+    .back-to-top-icon {
+      display: block;
+      position: relative;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+    }
+    .back-to-top-icon::before,
+    .back-to-top-icon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+    }
+    .back-to-top-icon::before {
+      width: 2px;
+      height: 13px;
+      top: 3px;
+      background: currentColor;
+      border-radius: 2px;
+      transform: translateX(-50%);
+    }
+    .back-to-top-icon::after {
+      width: 9px;
+      height: 9px;
+      top: 3px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      border-radius: 1px 0 0 0;
+      transform: translateX(-50%) rotate(45deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .back-to-top { transition: none; }
+    }
+    body.a11y-reduce-motion .back-to-top { transition: none; }
+
   </style>
 </head>
 
@@ -9145,7 +9229,7 @@
 
 
 
-  <button class="back-to-top" type="button" data-back-to-top aria-label="Retour en haut">↑</button>
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Retour en haut" title="Retour en haut"><span class="back-to-top-icon" aria-hidden="true"></span></button>
 
   <div id="app"></div>
 
@@ -11358,8 +11442,8 @@ const TEACHING = [
       const menuEdge = width > 1180 ? (parseFloat(rootStyle.getPropertyValue("--side-nav-edge")) || 12) : 0;
       const gap = 14;
       const laneFor = (placement, frame) => {
-        // Preserve the established photo lane even on narrower desktops.
-        // The fixed dock at x = 18..64 may cover a small part of its edge.
+        // Preserve the research illustration lane. The slim participant
+        // dock at x = 18..47 no longer overlaps its leading edge.
         const start = placement.side === "left" ? (width > 1180 ? 54 : gap) : frame.right + gap;
         const leftGap = frame.left >= 54 + 154 + gap ? gap : 5;
         const end = placement.side === "left" ? frame.left - leftGap : width - menuWidth - menuEdge - gap;
@@ -11978,7 +12062,9 @@ const TEACHING = [
       accessibilityClose.setAttribute("aria-label", data.customizationCloseLabel);
       document.querySelector("[data-customization-trigger-group]")?.setAttribute("aria-label", data.customize);
       document.querySelector("[data-recruitment-dock]")?.setAttribute("aria-label", data.recruitmentDockAriaLabel);
-      document.querySelector("[data-back-to-top]")?.setAttribute("aria-label", data.backToTopLabel);
+      const backToTop = document.querySelector("[data-back-to-top]");
+      backToTop?.setAttribute("aria-label", data.backToTopLabel);
+      if (backToTop) backToTop.title = data.backToTopLabel;
     }
 
     function updateMetadata(data) {
