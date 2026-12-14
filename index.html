@@ -8885,16 +8885,11 @@
       .side-progress.is-expanded a { padding: 7px 8px; }
     }
 
-    /* After the hero, keep the same vertical orientation in a slim format. */
+    /* Preserve the header's vertical button dimensions throughout the page.
+       Only the existing edge position changes to keep the photographs clear. */
     @media (min-width: 1181px) {
       body.show-side-progress:not(.recruitment-mode) .recruitment-mode-dock.is-vertical-dock {
         left: 6px !important;
-      }
-      body.show-side-progress:not(.recruitment-mode) .recruitment-mode-dock.is-vertical-dock button {
-        width: 42px !important;
-        min-width: 42px !important;
-        padding-inline: 8px !important;
-        padding-block: 6px !important;
       }
       body.show-side-progress:not(.recruitment-mode) .recruitment-mode-dock button {
         transition-property: opacity, background, box-shadow !important;
@@ -11362,7 +11357,7 @@ const TEACHING = [
       const menuEdge = width > 1180 ? (parseFloat(rootStyle.getPropertyValue("--side-nav-edge")) || 12) : 0;
       const gap = 14;
       const laneFor = (placement, frame) => {
-        // The fixed vertical participant button occupies x = 6..48
+        // The fixed vertical participant button occupies x = 6..52
         // below the hero. Reserve that space rather than covering photos.
         const start = placement.side === "left" ? (width > 1180 ? 54 : gap) : frame.right + gap;
         const leftGap = frame.left >= 54 + 154 + gap ? gap : 5;
