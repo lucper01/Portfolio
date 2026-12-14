@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.300
+Lab Inventory — démonstration locale de la version archivée 1.2.21. Toutes les données sont fictives.
+
+00:00:05.300 --> 00:00:11.300
+Rechercher un consommable dans l’inventaire et consulter sa disponibilité.
+
+00:00:11.300 --> 00:00:15.500
+Ouvrir la fiche : emplacement, référence, quantité et informations associées.
+
+00:00:15.500 --> 00:00:22.000
+Afficher le QR code d’identification de l’article.
+
+00:00:22.000 --> 00:00:33.500
+Enregistrer une sortie de stock : six électrodes pour une expérience fictive.
+
+00:00:33.500 --> 00:00:38.900
+Le mouvement est enregistré et traçable dans l’historique.
+
+00:00:38.900 --> 00:00:45.500
+Le stock est actualisé : 42 électrodes restent disponibles.
+
+00:00:45.500 --> 00:00:49.660
+Explorer les emplacements du matériel et des consommables dans le laboratoire fictif.
+

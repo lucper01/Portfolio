@@ -9625,7 +9625,8 @@
             "Enregistrer un équipement ou un consommable et lui associer un emplacement.",
             "Identifier un article par QR code et enregistrer les mouvements de stock.",
             "Suivre les prêts, la maintenance et les opérations d’inventaire."
-          ]
+          ],
+          "videoNote": "Démonstration locale de la version archivée 1.2.21 (26/10/2026), avec des données entièrement fictives. L’interface de production a évolué depuis. Vidéo sans narration, sous-titres en français et en anglais."
         },
         "en": {
           "category": "Laboratory resource management",
@@ -9634,7 +9635,44 @@
             "Register equipment or consumables and assign a location.",
             "Identify an item using a QR code and record stock movements.",
             "Track loans, maintenance and inventory checks."
-          ]
+          ],
+          "videoNote": "Local demonstration of archived version 1.2.21 (26 October 2026), with entirely fictional data. The production interface has since evolved. Screen recording without narration, with French and English captions."
+        },
+        "video": {
+          "fr": {
+            "src": "assets/videos/lab-inventory.mp4",
+            "poster": "assets/videos/lab-inventory.jpg",
+            "duration": "0:50",
+            "captions": [
+              {
+                "src": "assets/videos/lab-inventory.fr.vtt",
+                "lang": "fr",
+                "label": "Français"
+              },
+              {
+                "src": "assets/videos/lab-inventory.en.vtt",
+                "lang": "en",
+                "label": "English"
+              }
+            ]
+          },
+          "en": {
+            "src": "assets/videos/lab-inventory.mp4",
+            "poster": "assets/videos/lab-inventory.jpg",
+            "duration": "0:50",
+            "captions": [
+              {
+                "src": "assets/videos/lab-inventory.fr.vtt",
+                "lang": "fr",
+                "label": "Français"
+              },
+              {
+                "src": "assets/videos/lab-inventory.en.vtt",
+                "lang": "en",
+                "label": "English"
+              }
+            ]
+          }
         }
       }
     ];
@@ -10698,7 +10736,7 @@ const TEACHING = [
             </div>` : ""}
             ${video?.src ? `<div class="development-video">
               <h4>${escapeHtml(data.developmentVideo)}${video.duration ? ` · ${escapeHtml(video.duration)}` : ""}</h4>
-              <p class="development-video-info">${escapeHtml(data.developmentVideoInfo)}</p>
+              <p class="development-video-info">${escapeHtml(copy.videoNote || data.developmentVideoInfo)}</p>
               <video controls playsinline preload="none" aria-label="${escapeHtml(tool.name + " : " + data.developmentVideo)}"${video.poster ? ` poster="${escapeHtml(video.poster)}"` : ""}>
                 <source src="${escapeHtml(video.src)}" type="video/mp4">
                 ${(video.captions || []).map(track => `<track kind="captions" src="${escapeHtml(track.src)}" srclang="${escapeHtml(track.lang)}" label="${escapeHtml(track.label)}"${track.lang === currentLanguage ? " default" : ""}>`).join("")}
