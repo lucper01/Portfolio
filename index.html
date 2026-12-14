@@ -1258,9 +1258,6 @@
       white-space: nowrap;
     }
 
-    .project-card .open-label { display: none; }
-    .project-card[open] .closed-label { display: none; }
-    .project-card[open] .open-label { display: inline; }
 
     .project-summary::after {
       content: "›";
@@ -4813,15 +4810,15 @@
       white-space: nowrap;
     }
 
-    .teaching-year-toggle .open-label {
+    details > summary > .teaching-year-toggle .open-label {
       display: none;
     }
 
-    .teaching-year-block[open] .teaching-year-toggle .closed-label {
+    details[open] > summary > .teaching-year-toggle .closed-label {
       display: none;
     }
 
-    .teaching-year-block[open] .teaching-year-toggle .open-label {
+    details[open] > summary > .teaching-year-toggle .open-label {
       display: inline;
     }
 
@@ -5658,20 +5655,6 @@
       transform: rotate(180deg);
     }
 
-    .axis-projects-panel .open-label,
-    .recruitment-axis-panel .open-label {
-      display: none;
-    }
-
-    .axis-projects-panel[open] .closed-label,
-    .recruitment-axis-panel[open] .closed-label {
-      display: none;
-    }
-
-    .axis-projects-panel[open] .open-label,
-    .recruitment-axis-panel[open] .open-label {
-      display: inline;
-    }
 
     .axis-panel-body,
     .recruitment-axis-body {
@@ -8415,6 +8398,66 @@
         padding: 8px 12px 12px;
       }
     }
+    /* Contrôle de détail commun : même pastille que les publications et les enseignements. */
+    .project-summary {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .project-summary::after,
+    .project-card[open] .project-summary::after,
+    .recruitment-action-panel > .recruitment-detail-summary::before {
+      content: none;
+      display: none;
+    }
+
+    .project-summary > .teaching-year-toggle,
+    .axis-projects-summary > .teaching-year-toggle,
+    .recruitment-axis-summary > .teaching-year-toggle {
+      grid-column: auto;
+      justify-self: end;
+    }
+
+    .recruitment-action-panel > .recruitment-detail-summary {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding: 0;
+      min-height: 0 !important;
+      min-width: 0;
+      width: fit-content;
+      max-width: 100%;
+      transform: none !important;
+    }
+
+    details > summary:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+    }
+
+    @media (max-width: 760px) {
+      .project-summary,
+      .axis-projects-summary,
+      .recruitment-axis-summary {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+      }
+
+      .project-summary > .teaching-year-toggle,
+      .axis-projects-summary > .teaching-year-toggle,
+      .recruitment-axis-summary > .teaching-year-toggle {
+        grid-column: 1;
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .teaching-year-toggle {
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 
@@ -9825,9 +9868,11 @@ const TEACHING = [
           <p>${escapeHtml(text.desc)}</p>
 
           <details class="recruitment-action-panel">
-            <summary>
-              <span class="panel-label panel-label-open">${escapeHtml(data.recruitmentActionsOpen)}</span>
-              <span class="panel-label panel-label-close">${escapeHtml(data.recruitmentActionsClose)}</span>
+            <summary class="recruitment-detail-summary">
+              <span class="teaching-year-toggle">
+                <span class="closed-label">${escapeHtml(data.teachingExpandLabel)}</span>
+                <span class="open-label">${escapeHtml(data.teachingCollapseLabel)}</span>
+              </span>
             </summary>
             ${recruitmentLinks(project, data)}
           </details>
@@ -9848,9 +9893,9 @@ const TEACHING = [
               <strong>${escapeHtml(project.name)}</strong>
               <small>${escapeHtml(data.mainWork)} · ${escapeHtml(status)}</small>
             </span>
-            <span class="project-toggle-label">
-              <span class="closed-label">${escapeHtml(data.viewProject)}</span>
-              <span class="open-label">${escapeHtml(data.hideProject)}</span>
+            <span class="teaching-year-toggle">
+              <span class="closed-label">${escapeHtml(data.teachingExpandLabel)}</span>
+              <span class="open-label">${escapeHtml(data.teachingCollapseLabel)}</span>
             </span>
           </summary>
           <div class="project-body">
@@ -9901,9 +9946,9 @@ const TEACHING = [
               <strong>${currentLanguage === "fr" ? "Projets expérimentaux" : "Experimental projects"}</strong>
               <small>${escapeHtml(pluralLabel(projects.length, "projet", "projets", "project", "projects"))}</small>
             </span>
-            <span class="dropdown-toggle">
-              <span class="closed-label">${currentLanguage === "fr" ? "Dérouler" : "Expand"}</span>
-              <span class="open-label">${currentLanguage === "fr" ? "Replier" : "Collapse"}</span>
+            <span class="teaching-year-toggle">
+              <span class="closed-label">${escapeHtml(data.teachingExpandLabel)}</span>
+              <span class="open-label">${escapeHtml(data.teachingCollapseLabel)}</span>
             </span>
           </summary>
 
@@ -9951,9 +9996,9 @@ const TEACHING = [
               <strong>${escapeHtml(axisTitle(axisNumber))}</strong>
               <small>${escapeHtml(pluralLabel(projects.length, "étude", "études", "study", "studies"))}</small>
             </span>
-            <span class="dropdown-toggle">
-              <span class="closed-label">${currentLanguage === "fr" ? "Dérouler les études" : "Expand studies"}</span>
-              <span class="open-label">${currentLanguage === "fr" ? "Replier les études" : "Collapse studies"}</span>
+            <span class="teaching-year-toggle">
+              <span class="closed-label">${escapeHtml(data.teachingExpandLabel)}</span>
+              <span class="open-label">${escapeHtml(data.teachingCollapseLabel)}</span>
             </span>
           </summary>
 
@@ -10394,9 +10439,9 @@ const TEACHING = [
                   <strong>FLUXOLF</strong>
                   <small>${escapeHtml(data.collaborative)} · ${escapeHtml(data.ongoing)}</small>
                 </span>
-                <span class="project-toggle-label">
-                  <span class="closed-label">${escapeHtml(data.viewProject)}</span>
-                  <span class="open-label">${escapeHtml(data.hideProject)}</span>
+                <span class="teaching-year-toggle">
+                  <span class="closed-label">${escapeHtml(data.teachingExpandLabel)}</span>
+                  <span class="open-label">${escapeHtml(data.teachingCollapseLabel)}</span>
                 </span>
               </summary>
               <div class="project-body">
