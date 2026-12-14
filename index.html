@@ -8871,12 +8871,12 @@
       .side-progress-toggle:focus-visible { outline: 2px solid var(--green-main); outline-offset: -2px; }
     }
 
-    @media (min-width: 1840px) {
+    @media (min-width: 1920px) {
       :root { --side-nav-rest-width: 172px; }
       .side-progress { padding: 7px; }
     }
 
-    @media (min-width: 1181px) and (max-width: 1839px) {
+    @media (min-width: 1181px) and (max-width: 1919px) {
       .side-progress-toggle {
         display: flex;
         align-items: center;
@@ -8908,22 +8908,41 @@
       .side-progress.is-expanded a { padding: 7px 8px; }
     }
 
-    @media (min-width: 1560px) and (max-width: 1699px) {
-      .research-visual-rail[data-side="right"] .research-figure figcaption {
-        display: block;
-        padding: 6px 1px 2px;
-      }
-      .research-visual-rail[data-side="right"] .research-figure figcaption > svg { display: none; }
+    /* Both photograph lanes share the same width, including device photos.
+       On mid-size desktops balance the main frame within the space left by
+       the compact navigation, without changing its width or the header. */
+    @media (min-width: 1560px) and (max-width: 1719px) and (min-height: 760px) {
+      main { left: clamp(-30px, calc((100vw - 1720px) * 0.1875), 0px); }
     }
 
-    /* When even the compact navigation leaves too little room on the right,
-       only those illustrations become inline; the left lane stays unchanged. */
-    @media (min-width: 1480px) and (max-width: 1559px) and (min-height: 760px) {
-      .research-visual-rail[data-side="right"] { display: none !important; }
-      .research-inline-strip.is-right { display: grid; }
+    .research-visual-layer.is-compact .research-figure figcaption {
+      display: block;
+      padding: 6px 1px 2px;
     }
 
-    @media (max-width: 1479px), (max-height: 759px) {
+    .research-visual-layer.is-compact .research-figure figcaption > svg { display: none; }
+
+    .research-visual-rail[data-side="right"] .research-figure,
+    .research-inline-strip.is-right .research-figure {
+      min-height: var(--research-right-card-height, 0px);
+    }
+
+    /* Keep thumbnails aligned; variable caption lengths must not change the
+       external size of the three right-hand cards. */
+    .research-visual-rail[data-side="right"] .research-figure {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .research-visual-rail[data-side="right"] .research-figure-media { flex-shrink: 0; }
+
+
+    /* If the available space cannot fit six equally sized and readable
+       cards, show their existing inline equivalents instead. */
+    body.research-inline-layout .research-visual-rail { display: none !important; }
+    body.research-inline-layout .research-inline-strip { display: grid; }
+
+    @media (max-width: 1559px), (max-height: 759px) {
       .research-visual-rail { display: none !important; }
       .research-inline-strip { display: grid; }
     }
@@ -11272,10 +11291,56 @@ const TEACHING = [
       const width = window.innerWidth;
       const height = window.innerHeight;
       const hide = rail => { rail.hidden = true; rail.classList.remove("is-positioned", "is-occluded"); };
-      if (width < 1480 || height < 760 || document.body.classList.contains("recruitment-mode")) {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const menuWidth = parseFloat(rootStyle.getPropertyValue("--side-nav-rest-width")) || 48;
+      const menuEdge = parseFloat(rootStyle.getPropertyValue("--side-nav-edge")) || 12;
+      const gap = 14;
+      const laneFor = (placement, frame) => {
+        const start = placement.side === "left" ? gap : frame.right + gap;
+        const end = placement.side === "left" ? frame.left - gap : width - menuWidth - menuEdge - gap;
+        return { start, end, width: Math.max(0, end - start) };
+      };
+      const placements = rails.map(rail => {
+        const placement = RESEARCH_PLACEMENTS[Number(rail.dataset.placement)];
+        const anchor = document.getElementById(sectionId(placement.anchor));
+        return { rail, placement, anchor };
+      });
+      const photoLanes = placements.filter(({ placement, anchor }) => placement.key && anchor)
+        .map(({ placement, anchor }) => laneFor(placement, anchor.getBoundingClientRect()).width);
+      const commonWidth = Math.floor(Math.min(200, ...photoLanes));
+      const inline = width < 1560 || height < 760 || commonWidth < 154;
+      document.body.classList.toggle("research-inline-layout", inline);
+      layer.classList.toggle("is-compact", commonWidth < 180);
+      if (document.body.classList.contains("recruitment-mode")) {
         rails.forEach(hide);
         return;
       }
+
+      // Calculate equal external heights from the tallest real caption,
+      // not a fixed height that could clip translated or enlarged text.
+      const equaliseRightCards = (figures, scope, signature) => {
+        if (!figures.length || layer.dataset.cardSizing === signature) return;
+        scope.style.setProperty("--research-right-card-height", "0px");
+        const maxHeight = Math.ceil(Math.max(...figures.map(figure => figure.getBoundingClientRect().height)));
+        scope.style.setProperty("--research-right-card-height", maxHeight + "px");
+        layer.dataset.cardSizing = signature;
+      };
+      const a11y = [rootStyle.fontSize, document.body.classList.contains("a11y-high-contrast")].join(":");
+      if (inline) {
+        rails.forEach(hide);
+        const figures = [...document.querySelectorAll(".research-inline-strip.is-right .research-figure")];
+        if (figures.length) equaliseRightCards(figures, document.body, "inline:" + Math.round(figures[0].getBoundingClientRect().width) + ":" + a11y);
+        return;
+      }
+      // Batch width writes before measuring the three right-hand cards.
+      const rightFigures = [];
+      placements.forEach(({ rail, placement }) => {
+        if (!placement.key) return;
+        rail.style.width = commonWidth + "px";
+        rail.hidden = false;
+        if (placement.side === "right") rightFigures.push(rail.querySelector(".research-figure"));
+      });
+      equaliseRightCards(rightFigures, layer, "rail:" + commonWidth + ":" + a11y);
       const origin = layer.getBoundingClientRect();
       const blockers = [...document.querySelectorAll(".top-controls, .portfolio-search, .side-progress, .recruitment-mode-dock, .back-to-top, [data-accessibility-panel]")]
         .filter(el => {
@@ -11286,25 +11351,18 @@ const TEACHING = [
       const videos = [...document.querySelectorAll(".development-card[open] video")].map(video => video.getBoundingClientRect())
         .filter(rect => rect.height > 0 && Math.min(height, rect.bottom) - Math.max(0, rect.top) > 100);
       const covered = (a,b) => a.right > b.left - 10 && a.left < b.right + 10 && a.bottom > b.top - 10 && a.top < b.bottom + 10;
-      rails.forEach(rail => {
-        const placement = RESEARCH_PLACEMENTS[Number(rail.dataset.placement)];
-        const anchor = document.getElementById(sectionId(placement.anchor));
+      placements.forEach(({ rail, placement, anchor }) => {
         if (!anchor) { hide(rail); return; }
         const frame = anchor.getBoundingClientRect();
-        const rootStyle = getComputedStyle(document.documentElement);
-        const menuWidth = parseFloat(rootStyle.getPropertyValue("--side-nav-rest-width")) || 48;
-        const menuEdge = parseFloat(rootStyle.getPropertyValue("--side-nav-edge")) || 12;
-        const laneStart = placement.side === "left" ? 14 : frame.right + 12;
-        const laneEnd = placement.side === "left" ? frame.left - 14 : width - menuWidth - menuEdge - 14;
-        const laneWidth = Math.max(0, laneEnd - laneStart);
-        if (frame.width <= 0 || (placement.side === "right" && width < 1560)) { hide(rail); return; }
-        const cardWidth = Math.min(placement.width, Math.floor(laneWidth));
-        if (cardWidth < (placement.key ? 120 : 32)) { hide(rail); return; }
+        const lane = laneFor(placement, frame);
+        if (frame.width <= 0) { hide(rail); return; }
+        const cardWidth = placement.key ? commonWidth : Math.min(placement.width, Math.floor(lane.width));
+        if (cardWidth < (placement.key ? 154 : 32)) { hide(rail); return; }
         rail.style.width = cardWidth + "px";
         rail.hidden = false;
         const cardHeight = rail.offsetHeight;
-        const freeX = Math.max(0, laneWidth - cardWidth);
-        const x = laneStart + freeX * placement.offset;
+        const freeX = Math.max(0, lane.width - cardWidth);
+        const x = lane.start + freeX * placement.offset;
         const y = frame.top + Math.max(0, frame.height - cardHeight) * placement.fraction;
         rail.style.left = Math.round(x - origin.left) + "px";
         rail.style.top = Math.round(y - origin.top) + "px";
@@ -12037,7 +12095,7 @@ const TEACHING = [
       const nav = document.querySelector(".side-progress");
       const button = nav?.querySelector("[data-side-progress-toggle]");
       if (!nav || !button) return;
-      const expanded = Boolean(open) && window.innerWidth >= 1181 && window.innerWidth < 1840;
+      const expanded = Boolean(open) && window.innerWidth >= 1181 && window.innerWidth < 1920;
       if (expanded === nav.classList.contains("is-expanded")) return;
       nav.classList.toggle("is-expanded", expanded);
       button.setAttribute("aria-expanded", String(expanded));
@@ -12064,7 +12122,7 @@ const TEACHING = [
 
       document.body.classList.toggle("show-side-progress", shouldShow);
       sideProgress.setAttribute("aria-hidden", String(!shouldShow));
-      if (!shouldShow || window.innerWidth >= 1840 || window.innerWidth <= 1180) setSideProgressExpanded(false);
+      if (!shouldShow || window.innerWidth >= 1920 || window.innerWidth <= 1180) setSideProgressExpanded(false);
       updateVideoGuideOverlays();
       scheduleResearchVisuals();
     }
