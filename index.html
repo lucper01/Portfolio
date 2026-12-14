@@ -8536,9 +8536,19 @@
     }
 
     /* Keep floating portfolio controls out of the video playback area. */
-    .video-guide-obscured {
+    body .side-progress.video-guide-obscured,
+    body .recruitment-mode-dock.video-guide-obscured,
+    body .portfolio-search.video-guide-obscured,
+    body .top-controls.video-guide-obscured,
+    body .back-to-top.video-guide-obscured {
       opacity: 0 !important;
       visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    body .recruitment-mode-dock.video-guide-obscured *,
+    body .top-controls.video-guide-obscured *,
+    body .portfolio-search.video-guide-obscured * {
       pointer-events: none !important;
     }
 
@@ -12035,7 +12045,10 @@ const TEACHING = [
 
     function updateDynamicBindings() {
       document.querySelectorAll(".development-card").forEach(card => {
-        card.addEventListener("toggle", () => requestAnimationFrame(updateVideoGuideOverlays));
+        card.addEventListener("toggle", () => {
+          if (!card.open) card.querySelector("video")?.pause();
+          requestAnimationFrame(updateVideoGuideOverlays);
+        });
       });
       requestAnimationFrame(updateVideoGuideOverlays);
 
