@@ -8837,26 +8837,90 @@
     .research-inline-strip .research-figure-note,
     .research-inline-strip .research-figure-credit { font-size: 0.72rem; }
 
-    /* Shorter desktop viewports have less room above/below the fixed side menu.
-       Compact the right-hand cards so every image remains reachable. */
-    @media (min-width: 1480px) and (max-height: 980px) {
-      .research-visual-rail[data-side="right"] .research-figure {
-        display: grid;
-        grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
-        align-items: center;
+    /* Separate the menu and the illustration lane horizontally. The menu is
+       compact only where a full-width menu would leave too little room. */
+    :root { --side-nav-rest-width: 48px; --side-nav-edge: 12px; }
+    .side-progress-links { display: grid; gap: 5px; }
+    .side-progress-toggle { display: none; }
+    .side-progress .side-progress-label {
+      font-weight: inherit;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+
+    @media (min-width: 1181px) {
+      .side-progress {
+        right: var(--side-nav-edge);
+        width: var(--side-nav-rest-width);
+        padding: 5px;
         gap: 5px;
-        padding: 6px;
+        border-radius: 17px;
+        overflow-x: hidden;
+        scrollbar-width: thin;
       }
+      .side-progress a {
+        min-width: 0;
+        grid-template-columns: 26px minmax(0, 1fr);
+        gap: 5px;
+        padding: 6px 5px;
+        font-size: 0.74rem;
+      }
+      .side-progress a span { width: 26px; height: 26px; }
+      .side-progress a:focus-visible,
+      .side-progress-toggle:focus-visible { outline: 2px solid var(--green-main); outline-offset: -2px; }
+    }
+
+    @media (min-width: 1840px) {
+      :root { --side-nav-rest-width: 172px; }
+      .side-progress { padding: 7px; }
+    }
+
+    @media (min-width: 1181px) and (max-width: 1839px) {
+      .side-progress-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-width: 0;
+        width: 100%;
+        min-height: 35px;
+        background: var(--green-pale);
+        color: var(--green-dark);
+        border: 1px solid var(--green-main);
+        border-radius: 12px;
+        padding: 5px;
+        font: 700 0.75rem/1.2 system-ui, sans-serif;
+        cursor: pointer;
+      }
+      .side-progress-toggle svg { width: 18px; height: 18px; flex-shrink: 0; }
+      .side-progress:not(.is-expanded) .side-progress-toggle b,
+      .side-progress:not(.is-expanded) .side-progress-label { display: none; }
+      .side-progress:not(.is-expanded) a {
+        grid-template-columns: 26px;
+        justify-content: center;
+        gap: 0;
+        padding: 5px 0;
+      }
+      .side-progress:not(.is-expanded) a:hover { transform: none; }
+      .side-progress.is-expanded { width: min(270px, calc(100vw - 24px)); padding: 9px; }
+      .side-progress.is-expanded .side-progress-toggle { justify-content: start; padding: 8px; }
+      .side-progress.is-expanded a { padding: 7px 8px; }
+    }
+
+    @media (min-width: 1560px) and (max-width: 1699px) {
       .research-visual-rail[data-side="right"] .research-figure figcaption {
         display: block;
-        padding: 2px 0;
+        padding: 6px 1px 2px;
       }
       .research-visual-rail[data-side="right"] .research-figure figcaption > svg { display: none; }
-      .research-visual-rail[data-side="right"] .research-figure-copy strong { font-size: 0.72rem; }
-      .research-visual-rail[data-side="right"] .research-figure-credit,
-      .research-visual-rail[data-side="right"] .research-figure-note { font-size: 0.62rem; }
-      .research-visual-rail[data-side="right"] .research-figure-media { aspect-ratio: 1 / 1; }
-      .research-visual-rail[data-side="right"] .research-zoom-mark { width: 23px; height: 23px; bottom: 3px; right: 3px; }
+    }
+
+    /* When even the compact navigation leaves too little room on the right,
+       only those illustrations become inline; the left lane stays unchanged. */
+    @media (min-width: 1480px) and (max-width: 1559px) and (min-height: 760px) {
+      .research-visual-rail[data-side="right"] { display: none !important; }
+      .research-inline-strip.is-right { display: grid; }
     }
 
     @media (max-width: 1479px), (max-height: 759px) {
@@ -11189,17 +11253,20 @@ const TEACHING = [
         const anchor = document.getElementById(sectionId(placement.anchor));
         if (!anchor) { hide(rail); return; }
         const frame = anchor.getBoundingClientRect();
-        const gap = placement.side === "left" ? frame.left : width - frame.right;
-        if (frame.width <= 0 || gap < (placement.key ? 152 : 70)) { hide(rail); return; }
-        const cardWidth = Math.min(placement.width, Math.floor(gap - 28));
-        if (placement.key && cardWidth < 124) { hide(rail); return; }
+        const rootStyle = getComputedStyle(document.documentElement);
+        const menuWidth = parseFloat(rootStyle.getPropertyValue("--side-nav-rest-width")) || 48;
+        const menuEdge = parseFloat(rootStyle.getPropertyValue("--side-nav-edge")) || 12;
+        const laneStart = placement.side === "left" ? 14 : frame.right + 12;
+        const laneEnd = placement.side === "left" ? frame.left - 14 : width - menuWidth - menuEdge - 14;
+        const laneWidth = Math.max(0, laneEnd - laneStart);
+        if (frame.width <= 0 || (placement.side === "right" && width < 1560)) { hide(rail); return; }
+        const cardWidth = Math.min(placement.width, Math.floor(laneWidth));
+        if (cardWidth < (placement.key ? 120 : 32)) { hide(rail); return; }
         rail.style.width = cardWidth + "px";
         rail.hidden = false;
         const cardHeight = rail.offsetHeight;
-        const freeX = Math.max(0, gap - cardWidth - 28);
-        const x = placement.side === "left"
-          ? 14 + freeX * placement.offset
-          : frame.right + 14 + freeX * placement.offset;
+        const freeX = Math.max(0, laneWidth - cardWidth);
+        const x = laneStart + freeX * placement.offset;
         const y = frame.top + Math.max(0, frame.height - cardHeight) * placement.fraction;
         rail.style.left = Math.round(x - origin.left) + "px";
         rail.style.top = Math.round(y - origin.top) + "px";
@@ -11269,7 +11336,13 @@ const TEACHING = [
         </header>
 
         <aside class="side-progress" aria-label="${currentLanguage === "fr" ? "Navigation latérale" : "Side navigation"}">
-          ${SECTIONS.map((section, index) => `<a href="#${sectionId(section.key)}" data-section-key="${section.key}"><span>${section.number}</span> ${escapeHtml(data.nav[index])}</a>`).join("")}
+          <button type="button" class="side-progress-toggle" data-side-progress-toggle aria-expanded="false" aria-controls="side-progress-links" aria-label="${currentLanguage === "fr" ? "Déplier le menu latéral" : "Expand side navigation"}" title="${currentLanguage === "fr" ? "Déplier le menu latéral" : "Expand side navigation"}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <b>${currentLanguage === "fr" ? "Navigation" : "Navigation"}</b>
+          </button>
+          <div class="side-progress-links" id="side-progress-links">
+            ${SECTIONS.map((section, index) => `<a href="#${sectionId(section.key)}" data-section-key="${section.key}" aria-label="${escapeHtml(data.nav[index])}" title="${escapeHtml(data.nav[index])}"><span aria-hidden="true">${section.number}</span><b class="side-progress-label">${escapeHtml(data.nav[index])}</b></a>`).join("")}
+          </div>
         </aside>
 
         <div class="portfolio-search" data-search-panel>
@@ -11357,7 +11430,7 @@ const TEACHING = [
               ${axisCard(2, data)}
             </div>
           </section>
-          ${researchInlineStrip("resp", "right")}
+          ${researchInlineStrip("resp", "left")}
 
           <section id="${sectionId("side")}" class="reveal" data-section="side">
             ${sectionHeader("04", data.projectsInCollab)}
@@ -11382,7 +11455,7 @@ const TEACHING = [
             </details>
           </section>
 
-          ${researchInlineStrip("spir", "left")}
+          ${researchInlineStrip("spir", "right")}
 
           <section id="${sectionId("training")}" class="reveal teaching-training-section" data-section="training">
             ${sectionHeader("05", data.trainingTitle)}
@@ -11922,6 +11995,23 @@ const TEACHING = [
       });
     }
 
+    function setSideProgressExpanded(open, focusToggle = false) {
+      const nav = document.querySelector(".side-progress");
+      const button = nav?.querySelector("[data-side-progress-toggle]");
+      if (!nav || !button) return;
+      const expanded = Boolean(open) && window.innerWidth >= 1181 && window.innerWidth < 1840;
+      if (expanded === nav.classList.contains("is-expanded")) return;
+      nav.classList.toggle("is-expanded", expanded);
+      button.setAttribute("aria-expanded", String(expanded));
+      const label = currentLanguage === "fr"
+        ? (expanded ? "Replier le menu latéral" : "Déplier le menu latéral")
+        : (expanded ? "Collapse side navigation" : "Expand side navigation");
+      button.setAttribute("aria-label", label);
+      button.title = label;
+      if (focusToggle) button.focus({ preventScroll: true });
+      scheduleResearchVisuals();
+    }
+
     function updateSideProgressVisibility() {
       const hero = document.getElementById(`${currentLanguage}-top`);
       const sideProgress = document.querySelector(".side-progress");
@@ -11936,6 +12026,7 @@ const TEACHING = [
 
       document.body.classList.toggle("show-side-progress", shouldShow);
       sideProgress.setAttribute("aria-hidden", String(!shouldShow));
+      if (!shouldShow || window.innerWidth >= 1840 || window.innerWidth <= 1180) setSideProgressExpanded(false);
       updateVideoGuideOverlays();
       scheduleResearchVisuals();
     }
@@ -12695,8 +12786,12 @@ const TEACHING = [
         document.querySelector("nav.site-nav")?.classList.toggle("open");
       });
 
+      document.querySelector("[data-side-progress-toggle]")?.addEventListener("click", event => {
+        setSideProgressExpanded(event.currentTarget.getAttribute("aria-expanded") !== "true");
+      });
       document.querySelectorAll("nav.site-nav a, .side-progress a").forEach((link) => {
         link.addEventListener("click", () => {
+          if (link.closest(".side-progress")) setSideProgressExpanded(false);
           currentSectionKey = link.dataset.sectionKey;
           updateActiveNavigation(currentSectionKey);
           closeMobileNavigation();
@@ -12845,6 +12940,9 @@ const TEACHING = [
     });
 
     document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && document.querySelector(".side-progress.is-expanded") && !document.querySelector(".research-lightbox[open]")) {
+        setSideProgressExpanded(false, true);
+      }
       if (event.key === "Escape" && !accessibilityPanel.hidden) {
         accessibilityPanel.hidden = true;
         accessibilityToggle.setAttribute("aria-expanded", "false");
@@ -12857,6 +12955,7 @@ const TEACHING = [
     });
 
     document.addEventListener("click", (event) => {
+      if (!event.target.closest(".side-progress")) setSideProgressExpanded(false);
       const button = event.target.closest("[data-recruitment-mode-toggle]");
       if (!button) {
         return;
