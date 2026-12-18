@@ -8678,6 +8678,15 @@
       cursor: pointer;
     }
 
+    /* The development header is part of the card, not a separate highlighted button. */
+    body .development-card > .project-summary,
+    body .development-card > .project-summary:hover,
+    body .development-card > .project-summary:active {
+      background: transparent !important;
+      box-shadow: none !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     .development-card .project-body .project-resource-links {
       margin-top: 14px;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
