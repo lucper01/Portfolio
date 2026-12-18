@@ -9440,6 +9440,7 @@
       background: var(--palette-accent-dark);
     }
 </style>
+  <link rel="stylesheet" href="assets/portfolio-refinements.css?v=20261218-1" />
 </head>
 
 <body>
@@ -9528,6 +9529,7 @@
         <button type="button" data-accessibility-reset data-i18n="accessibilityReset">Tout décocher</button>
       </div>
     </div>
+    <div class="customization-block"><p class="portfolio-offline-status" data-offline-status role="status"></p></div>
   </section>
 
   <div class="recruitment-mode-dock is-vertical-dock" data-recruitment-dock aria-label="Accès rapide aux études">
@@ -9589,7 +9591,7 @@
         heroSubtitle: "Doctorant en psychologie cognitive",
         heroText: "À travers mes recherches, je m'intéresse à la façon dont les odeurs, les sons et les images participent à notre perception de l'espace, du temps et des événements. Ce site présente mon parcours académique et les projets qui l'accompagnent.",
         cv: "Ouvrir CV",
-        cvUrl: "https://lucper01.github.io/Portfolio/assets/CV_PerroquinLuc_fr.pdf",
+        cvUrl: "assets/CV_PerroquinLuc_fr.pdf",
         aboutTitle: "À propos",
         aboutText: "J'ai toujours aimé m'atteler à comprendre l'être humain : sa manière de percevoir, de penser, d'agir, mais aussi la façon dont il se construit au contact de son environnement. C'est cette curiosité qui m'a d'abord conduit vers la psychologie, puis plus spécifiquement vers la psychologie cognitive, où j'ai trouvé un cadre pour étudier expérimentalement les mécanismes qui organisent notre expérience du monde. Mon parcours en ergonomie cognitive m'a ensuite permis d'approfondir la question des relations entre l'individu et son environnement, et de m'intéresser à la manière dont les contextes, les situations et les informations sensorielles influencent nos comportements et notre rapport au monde. Ma thèse s'inscrit aujourd'hui dans cette continuité, en interrogeant la façon dont les odeurs, les sons et les images participent à notre perception de l'espace, du temps et des événements.",
         tags: ["Parcours", "Psychologie cognitive", "Recherche expérimentale", "Enseignement"],
@@ -9804,7 +9806,7 @@
         heroSubtitle: "PhD student in cognitive psychology",
         heroText: "Through my research, I am interested in how odors, sounds, and images contribute to our perception of space, time, and events. This website presents my academic background and the projects that accompany it.",
         cv: "Open CV",
-        cvUrl: "https://lucper01.github.io/Portfolio/assets/CV_PerroquinLuc_en.pdf",
+        cvUrl: "assets/CV_PerroquinLuc_en.pdf",
         aboutTitle: "About",
         aboutText: "I have always been drawn to understanding human beings: how they perceive, think, and act, but also how they are shaped through their interactions with the environment. This curiosity first led me toward psychology, and then more specifically toward cognitive psychology, where I found a framework for experimentally studying the mechanisms that organize our experience of the world. My training in cognitive ergonomics then allowed me to further explore the relations between individuals and their environments, and to examine how contexts, situations, and sensory information influence behavior and our relation to the world. My thesis now follows this continuity by investigating how odors, sounds, and images contribute to our perception of space, time, and events.",
         tags: ["Background", "Cognitive psychology", "Experimental research", "Teaching"],
@@ -11704,6 +11706,7 @@ const TEACHING = [
       const scrollPosition = { top: window.scrollY, left: window.scrollX, behavior: "instant" };
       opener?.focus({ preventScroll: true });
       dialog.showModal();
+      window.portfolioEnhanceResearchDialog?.(dialog);
       dialog.addEventListener("close", () => {
         // Native dialog focus restoration may scroll an absolutely positioned card in some browsers.
         window.scrollTo(scrollPosition);
@@ -11846,14 +11849,15 @@ const TEACHING = [
             <aside class="portrait-card">
               <a
                 class="portrait-link"
-                href="https://raw.githubusercontent.com/lucper01/Portfolio/main/assets/photo-profil.png"
+                href="assets/photo-profil.png"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <img
-                  src="https://raw.githubusercontent.com/lucper01/Portfolio/main/assets/photo-profil.png"
+                  src="assets/photo-profil.png"
                   alt="${currentLanguage === "fr" ? "Portrait de Luc Perroquin" : "Portrait of Luc Perroquin"}"
                   class="profile-photo"
+                  decoding="async" fetchpriority="high"
                 />
               </a>
               <p class="photo-note">Luc Perroquin</p>
@@ -11943,7 +11947,7 @@ const TEACHING = [
                   <h3>Renaud BROCHARD</h3>
                   <p class="supervision-position">${escapeHtml(data.professor)}</p>
                 </div>
-                <img src="assets/renaud.jpg" alt="${currentLanguage === "fr" ? "Portrait de Renaud BROCHARD" : "Portrait of Renaud BROCHARD"}" class="supervision-photo" />
+                <img src="assets/renaud.jpg" alt="${currentLanguage === "fr" ? "Portrait de Renaud BROCHARD" : "Portrait of Renaud BROCHARD"}" class="supervision-photo" loading="lazy" decoding="async" />
               </article>
 
               <article class="supervision-card">
@@ -11952,7 +11956,7 @@ const TEACHING = [
                   <h3>Arnaud LELEU</h3>
                   <p class="supervision-position">${escapeHtml(data.associate)}</p>
                 </div>
-                <img src="assets/arnaud.jpg" alt="${currentLanguage === "fr" ? "Portrait d'Arnaud LELEU" : "Portrait of Arnaud LELEU"}" class="supervision-photo" />
+                <img src="assets/arnaud.jpg" alt="${currentLanguage === "fr" ? "Portrait d'Arnaud LELEU" : "Portrait of Arnaud LELEU"}" class="supervision-photo" loading="lazy" decoding="async" />
               </article>
             </div>
 
@@ -12992,10 +12996,11 @@ const TEACHING = [
       const isImage = ["png", "jpg", "jpeg", "webp"].includes(extension);
       const isPdf = extension === "pdf";
 
+      const previewLabel = currentLanguage === "fr" ? "Aperçu du document" : "Document preview";
       const mediaMarkup = isImage
-        ? `<img src="${escapeHtml(url)}" alt="${escapeHtml(title)}" loading="lazy" />`
+        ? `<button type="button" class="portfolio-preview-trigger has-image" data-portfolio-preview="${escapeHtml(url)}" data-preview-title="${escapeHtml(title)}" aria-label="${escapeHtml(previewLabel)}"><img src="${escapeHtml(url)}" alt="${escapeHtml(title)}" loading="lazy" decoding="async" /></button>`
         : isPdf
-          ? `<iframe src="${escapeHtml(url)}#toolbar=0&navpanes=0" title="${escapeHtml(title)}" loading="lazy"></iframe>`
+          ? `<button type="button" class="portfolio-preview-trigger" data-portfolio-preview="${escapeHtml(url)}" data-preview-title="${escapeHtml(title)}">${escapeHtml(previewLabel)} · PDF</button>`
           : `<p class="document-preview-unavailable">${escapeHtml(data.recruitmentDocumentPreviewUnavailable)}</p>`;
 
       return `
@@ -13380,6 +13385,7 @@ const TEACHING = [
         });
       });
       requestAnimationFrame(updateVideoGuideOverlays);
+      window.portfolioEnhanceRender?.();
 
       document.querySelectorAll("[data-open-recruitment]").forEach((link) => {
         link.addEventListener("click", (event) => {
@@ -13408,7 +13414,7 @@ const TEACHING = [
         button.addEventListener("click", () => {
           applyFilter(button.closest("section"), button.dataset.filter);
           button.closest(".filter-menu")?.removeAttribute("open");
-          button.animate(
+          if (!document.body.classList.contains("a11y-reduce-motion") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.matchMedia("(hover: hover) and (pointer: fine)").matches) button.animate(
             [
               { transform: "translateY(-2px) scale(1)" },
               { transform: "translateY(-2px) scale(1.04)" },
@@ -13703,5 +13709,6 @@ const TEACHING = [
   })();
 </script>
 
+<script src="assets/portfolio-refinements.js?v=20261218-1"></script>
 </body>
 </html>
