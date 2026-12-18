@@ -8687,6 +8687,27 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* Keep keyboard focus visible, but on the card rather than around its title. */
+    @supports selector(:has(> summary:focus-visible)) {
+      body .development-card > .project-summary:focus-visible {
+        outline: none !important;
+      }
+
+      body .development-card:has(> .project-summary:focus-visible) {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+      }
+
+      body.a11y-high-contrast .development-card:has(> .project-summary:focus-visible) {
+        outline: 4px solid #ffbf00 !important;
+        outline-offset: 3px;
+      }
+
+      body.dark-mode.a11y-high-contrast .development-card:has(> .project-summary:focus-visible) {
+        outline-color: #ffd84d !important;
+      }
+    }
+
     .development-card .project-body .project-resource-links {
       margin-top: 14px;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));

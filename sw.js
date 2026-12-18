@@ -1,7 +1,7 @@
 /* Offline support for the official portfolio only. */
 "use strict";
 const PREFIX = "portfolio-lucper01-offline-";
-const CACHE = PREFIX + "20261218-4";
+const CACHE = PREFIX + "20261218-5";
 const ROOT = new URL("./", self.registration.scope);
 const absolute = path => new URL(path, ROOT).href;
 const INDEX = absolute("index.html");
