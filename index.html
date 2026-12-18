@@ -8674,6 +8674,10 @@
       margin-top: 20px;
     }
 
+    .development-card:not([open]) {
+      cursor: pointer;
+    }
+
     .development-card .project-body .project-resource-links {
       margin-top: 14px;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
@@ -13378,6 +13382,14 @@ const TEACHING = [
         });
       });
       document.querySelectorAll(".development-card").forEach(card => {
+        // Match native summary behaviour when a closed card's padding is clicked.
+        card.addEventListener("click", event => {
+          if (card.open || event.defaultPrevented || event.target.closest("summary, a, button, input, video, audio")) return;
+          const summary = card.querySelector(":scope > summary");
+          if (!summary) return;
+          summary.focus({ preventScroll: true });
+          summary.click();
+        });
         card.addEventListener("toggle", () => {
           if (!card.open) card.querySelector("video")?.pause();
           requestAnimationFrame(updateVideoGuideOverlays);
