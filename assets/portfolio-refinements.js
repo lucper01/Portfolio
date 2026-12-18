@@ -249,3 +249,103 @@
     setTimeout(() => { if (!offlineReady) { offlineFailed = true; refreshOffline(); } },45000);
   } else { offlineFailed = true; refreshOffline(); }
 })();
+
+/* Keep the original navigation and listeners; relocate it outside the clipped hero on mobile. */
+(() => {
+  "use strict";
+  const media = window.matchMedia("(max-width: 850px)");
+  let nav, marker, toggle, links, backdrop;
+  const isFr = () => document.documentElement.lang !== "en";
+  const modalOpen = () => !!document.querySelector("dialog[open]");
+  function closeCustomization() {
+    const panel = document.querySelector("[data-accessibility-panel]");
+    if (panel && !panel.hidden) {
+      panel.hidden = true;
+      document.querySelector("[data-accessibility-toggle]")?.setAttribute("aria-expanded", "false");
+    }
+  }
+  function closeSearch() {
+    if (document.querySelector("[data-search-panel].is-open") && typeof setSearchExpanded === "function") setSearchExpanded(false);
+  }
+  function setOpen(open, restoreFocus = false) {
+    if (!nav?.classList.contains("mobile-nav-dock")) return;
+    if (open) { closeCustomization(); closeSearch(); }
+    nav.classList.toggle("open", open);
+    document.body.classList.toggle("mobile-navigation-open", open);
+    links.inert = !open; links.setAttribute("aria-hidden", String(!open));
+    toggle.setAttribute("aria-expanded", String(open));
+    const label = isFr() ? (open ? "Fermer le menu" : "Ouvrir le menu") : (open ? "Close menu" : "Open menu");
+    toggle.setAttribute("aria-label",label);
+    toggle.querySelector(".mobile-nav-label").textContent = open ? (isFr() ? "Fermer" : "Close") : "Menu";
+    if (open) {
+      const current = links.querySelector("a.active");
+      if (current) {
+        const offset = current.offsetTop - links.clientHeight / 2 + current.offsetHeight / 2;
+        links.scrollTop = Math.max(0, offset);
+      }
+      toggle.focus({preventScroll:true});
+    } else if (restoreFocus) toggle.focus({preventScroll:true});
+  }
+  function prepare() {
+    const candidate = document.querySelector("nav.site-nav");
+    if (!candidate) return;
+    if (candidate !== nav) {
+      document.body.classList.remove("mobile-navigation-open");
+      nav = candidate; toggle = nav.querySelector("[data-nav-toggle]"); links = nav.querySelector(".nav-links");
+      if (!toggle || !links) return;
+      marker = document.createComment("Original desktop navigation position");
+      nav.before(marker);
+      links.id = "portfolio-mobile-nav-links";
+      toggle.setAttribute("aria-controls",links.id);
+      toggle.innerHTML = '<svg class="mobile-nav-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="mobile-nav-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span class="mobile-nav-label">Menu</span>';
+      backdrop = document.createElement("div");
+      backdrop.className = "mobile-nav-backdrop"; backdrop.setAttribute("aria-hidden","true");
+      nav.prepend(backdrop);
+      backdrop.addEventListener("click",() => setOpen(false,true));
+      toggle.addEventListener("click",event => {
+        if (!media.matches) return;
+        event.preventDefault(); event.stopImmediatePropagation();
+        setOpen(!nav.classList.contains("open"),true);
+      },true);
+      links.addEventListener("click",event => {
+        if (!media.matches || !event.target.closest("a")) return;
+        setOpen(false,true);
+      }, true);
+    }
+    if (media.matches) {
+      if (!nav.classList.contains("mobile-nav-dock")) {
+        nav.classList.add("mobile-nav-dock");
+        document.getElementById("app").append(nav);
+        setOpen(false);
+      }
+    } else if (nav.classList.contains("mobile-nav-dock")) {
+      setOpen(false);
+      nav.classList.remove("mobile-nav-dock"); marker.after(nav);
+      links.inert = false; links.removeAttribute("aria-hidden");
+      toggle.removeAttribute("aria-expanded");
+    }
+  }
+  const previous = window.portfolioEnhanceRender;
+  window.portfolioEnhanceRender = () => { previous?.(); prepare(); };
+  prepare();
+  media.addEventListener("change",prepare);
+  document.addEventListener("click",event => {
+    if (!media.matches) return;
+    if (event.target.closest("[data-accessibility-toggle]")) { setOpen(false); closeSearch(); }
+    else if (event.target.closest("[data-search-toggle]")) { setOpen(false); closeCustomization(); }
+    else if (event.target.closest("[data-recruitment-mode-toggle], [data-open-recruitment], [data-back-to-top]")) setOpen(false);
+  },true);
+  document.addEventListener("keydown",event => {
+    if (!media.matches || !nav?.classList.contains("open") || modalOpen()) return;
+    if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setOpen(false,true); }
+    else if (event.key === "Tab") {
+      const focusable = [toggle, ...links.querySelectorAll("a[href]")];
+      if (event.shiftKey && document.activeElement === focusable[0]) { event.preventDefault(); focusable.at(-1)?.focus(); }
+      else if (!event.shiftKey && document.activeElement === focusable.at(-1)) { event.preventDefault(); toggle.focus(); }
+    }
+  },true);
+  // Recruitment can also be activated by deep links and other controls.
+  new MutationObserver(() => {
+    if (document.body.classList.contains("recruitment-mode") && nav?.classList.contains("open")) setOpen(false);
+  }).observe(document.body,{attributes:true,attributeFilter:["class"]});
+})();
