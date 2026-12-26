@@ -1,7 +1,7 @@
 /* Offline support for the official portfolio only. */
 "use strict";
 const PREFIX = "portfolio-lucper01-offline-";
-const CACHE = PREFIX + "20261218-5";
+const CACHE = PREFIX + "20261226-1";
 const ROOT = new URL("./", self.registration.scope);
 const absolute = path => new URL(path, ROOT).href;
 const INDEX = absolute("index.html");
@@ -38,6 +38,10 @@ const ASSETS = [
   "assets/videos/phd-commons.fr.vtt",
   "assets/videos/phd-commons.jpg",
   "assets/videos/phd-commons.mp4",
+  "assets/videos/senseatlas.en.vtt",
+  "assets/videos/senseatlas.fr.vtt",
+  "assets/videos/senseatlas.jpg",
+  "assets/videos/senseatlas.mp4",
   "favicon.ico",
   "assets/portfolio-refinements.css",
   "assets/portfolio-refinements.js",
